@@ -59,6 +59,7 @@ Operating rule:
 - use `docs/learning-log.md` only for recent context or decision history
 - after each meaningful lesson or state change, update the status file and append a short log entry
 - record whether the last step was explained only, user-implemented, jointly debugged, or Codex-demonstrated
+- create a git commit automatically when a verified, self-contained implementation step is complete
 
 The goal is to keep documentation useful but low-friction.
 
@@ -426,6 +427,7 @@ Before moving to the next milestone:
 - DB state is correct
 - `docs/learning-status.md` reflects the current learning state
 - `docs/learning-log.md` captures major progress or decisions
+- meaningful completed steps have been committed when appropriate
 - docs are updated if needed
 - scope has not ballooned
 

@@ -99,3 +99,23 @@ Use it to record each meaningful learning session in a compact format.
 ### Current Resume Point
 
 - next start from `Lesson 0.1 - project structure and folder responsibilities`
+
+## 2026-04-22 - Session 005
+
+### Goal
+
+- make completed implementation steps commit automatically
+
+### What Changed
+
+- updated `AGENT.md` with an explicit automatic git commit policy
+- updated `plan.md` so the workflow includes automatic commits for verified, self-contained steps
+- updated `docs/learning-status.md` to record auto-commit as a project workflow decision
+
+### What We Learned
+
+- automatic commits need clear guardrails so they capture completed work without bundling partial or unrelated changes
+
+### Current Resume Point
+
+- next start from `Lesson 0.1 - project structure and folder responsibilities`

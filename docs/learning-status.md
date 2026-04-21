@@ -38,6 +38,7 @@ overallProgress: "planning_complete"
 - Update tracking docs automatically whenever meaningful progress is made
 - Default to user implementation, with Codex giving explanation, exercises, review, and debugging help
 - Only let Codex write lesson code when explicitly requested
+- Create git commits automatically for verified, self-contained completed steps
 
 ## Next Lesson
 

@@ -167,6 +167,34 @@ Do this automatically whenever progress, decisions, blockers, or the next lesson
 
 ---
 
+## Git Commit Policy
+
+Create a git commit automatically when a meaningful implementation step is complete.
+
+Auto-commit only when all of the following are true:
+
+- the change is self-contained and reviewable
+- the current step meets its acceptance condition
+- available verification has been run for that step
+- the worktree changes belong to the same task and are not mixed with unrelated edits
+- tracker docs are updated if the learning state changed
+
+Do not auto-commit when:
+
+- the work is exploratory, partial, or known-broken
+- the user says not to commit yet
+- there are unrelated changes that should not be bundled together
+- the user is still in the middle of a hands-on exercise and has not finished the step
+
+Commit guidance:
+
+- prefer one commit per meaningful completed step
+- stage only the files that belong to that step
+- use a concise commit message such as `feat: add health endpoint` or `docs: update learning workflow`
+- mention the commit in the final report when one was created
+
+---
+
 ## How to Work
 
 When given a task, follow this order:
@@ -179,8 +207,10 @@ When given a task, follow this order:
 6. Propose the smallest user exercise
 7. Let the user implement first unless they explicitly ask Codex to code
 8. Review or verify the implementation locally as much as possible
-9. Summarize what changed and what was learned
-10. Suggest the next small task or practice
+9. Update the tracker docs if the learning state changed
+10. Create an automatic git commit when the step meets the commit policy
+11. Summarize what changed and what was learned
+12. Suggest the next small task or practice
 
 Do not make large speculative changes all at once.
 If a feature is too large for one step, split it into multiple teaching-sized steps.
@@ -316,6 +346,7 @@ A task is done only if:
 - the relevant concept has been explained in practical terms
 - the progress tracker docs are updated when the learning state changed
 - the change is reflected in docs if needed
+- a git commit is created automatically when the step satisfies the commit policy
 - there is a short summary of what changed
 
 ---
