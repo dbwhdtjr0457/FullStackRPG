@@ -170,3 +170,32 @@ Use it to record each meaningful learning session in a compact format.
 ### Current Resume Point
 
 - next start from `Lesson 0.3 - first runnable Express server`
+
+## 2026-04-22 - Session 008
+
+### Goal
+
+- complete `Lesson 0.3` through user hands-on practice
+
+### What Changed
+
+- verified that the user installed the first backend dependencies in `apps/server`
+- verified that the user updated `apps/server/package.json` scripts
+- verified that the user filled `apps/server/tsconfig.json`
+- verified that the user wrote the first runnable Express server in `apps/server/src/index.ts`
+- verified the step with `npm run build`, `npm run start`, and `curl http://localhost:3001`
+- updated `docs/learning-status.md` to move the project to `Lesson 0.4`
+- added a root `.gitignore` for generated server artifacts
+
+### Step Type
+
+- user-implemented
+
+### What We Learned
+
+- a backend server is only meaningful once a running process listens for requests and returns a response
+- local verification should include build success, process startup, and a real HTTP response check
+
+### Current Resume Point
+
+- next start from `Lesson 0.4 - /health endpoint and local verification`
