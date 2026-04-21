@@ -119,3 +119,27 @@ Use it to record each meaningful learning session in a compact format.
 ### Current Resume Point
 
 - next start from `Lesson 0.1 - project structure and folder responsibilities`
+
+## 2026-04-22 - Session 006
+
+### Goal
+
+- complete `Lesson 0.1` through user hands-on practice
+
+### What Changed
+
+- verified that the user created `apps/web`, `apps/server`, and `prisma`
+- updated `docs/learning-status.md` to move the project to `Lesson 0.2`
+
+### Step Type
+
+- user-implemented
+
+### What We Learned
+
+- even before writing app code, choosing folder responsibilities is an important architectural decision
+- separating frontend, backend, and database structure early reduces confusion in later lessons
+
+### Current Resume Point
+
+- next start from `Lesson 0.2 - minimal Express server and request flow`

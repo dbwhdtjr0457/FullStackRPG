@@ -1,9 +1,9 @@
 ---
 lastUpdated: 2026-04-22
 currentMilestone: "Milestone 0 - Setup"
-currentLesson: "Lesson 0.1 - project structure and folder responsibilities"
-sessionState: "ready_to_start"
-overallProgress: "planning_complete"
+currentLesson: "Lesson 0.2 - minimal Express server and request flow"
+sessionState: "lesson_0_1_complete"
+overallProgress: "structure_initialized"
 ---
 
 # Learning Status
@@ -11,14 +11,15 @@ overallProgress: "planning_complete"
 ## Current Snapshot
 
 - Current milestone: `Milestone 0 - Setup`
-- Current lesson: `Lesson 0.1 - project structure and folder responsibilities`
-- Current state: implementation scaffolding was reset so learning can restart with user hands-on practice
-- Resume point: begin by discussing the project folder structure, then let the user create the first folders directly
+- Current lesson: `Lesson 0.2 - minimal Express server and request flow`
+- Current state: the top-level project folders were created by the user and the structure lesson is complete
+- Resume point: explain what a backend server entry point is, then have the user initialize the first server files inside `apps/server`
 
 ## Completed Lessons
 
 - On `2026-04-22`, the teaching-first workflow and progress tracking system were set up
 - On `2026-04-22`, the workflow was updated so Codex teaches first and the user implements by default
+- On `2026-04-22`, `Lesson 0.1` was completed by user hands-on practice through creating `apps/web`, `apps/server`, and `prisma`
 
 ## Concepts Already Covered
 
@@ -28,6 +29,7 @@ overallProgress: "planning_complete"
 - Keep a separate snapshot file and session log for continuity
 - Codex should coach and review, not pre-implement by default
 - The learning flow should prioritize user hands-on practice
+- Separation of responsibilities between frontend, backend, and database structure
 
 ## Key Decisions
 
@@ -39,14 +41,15 @@ overallProgress: "planning_complete"
 - Default to user implementation, with Codex giving explanation, exercises, review, and debugging help
 - Only let Codex write lesson code when explicitly requested
 - Create git commits automatically for verified, self-contained completed steps
+- Use `apps/web`, `apps/server`, and `prisma` as the initial top-level project structure
 
 ## Next Lesson
 
-- What we will build: the initial project folder structure
-- Why it matters: a clear structure makes later backend lessons easier to understand and organize
-- Concept focus: separation of responsibilities between frontend, backend, database schema, and docs
-- Practice goal: the user creates the first folders after understanding why each one exists
-- Done when: the user can explain the role of each top-level folder and create the basic structure directly
+- What we will build: the first backend server entry point inside `apps/server`
+- Why it matters: it gives the backend a clear starting point and helps explain how requests are handled
+- Concept focus: what a Node.js server process is, what an entry file does, and how Express will fit in later
+- Practice goal: the user initializes the minimal backend package and server source structure
+- Done when: `apps/server` has a clear starting file layout ready for the first runnable server
 
 ## Open Questions
 
