@@ -380,17 +380,18 @@ Use smaller lessons inside the build order above.
 Recommended early sequence:
 
 1. project structure and folder responsibilities
-2. minimal Express server entry point
-3. `/health` endpoint and basic local run flow
-4. environment variables and database connection shape
-5. Prisma setup and first schema understanding
-6. `User` model and migration flow
-7. signup endpoint and password hashing
-8. login endpoint and token or cookie auth
-9. auth middleware and protected route behavior
-10. current user endpoint
-11. `Character` model and `User` to `Character` relation
-12. battle request and server-side battle resolution
+2. backend package and entry file structure
+3. first runnable Express server
+4. `/health` endpoint and basic local run flow
+5. environment variables and database connection shape
+6. Prisma setup and first schema understanding
+7. `User` model and migration flow
+8. signup endpoint and password hashing
+9. login endpoint and token or cookie auth
+10. auth middleware and protected route behavior
+11. current user endpoint
+12. `Character` model and `User` to `Character` relation
+13. battle request and server-side battle resolution
 
 For each lesson, explicitly cover:
 
@@ -438,9 +439,10 @@ Before moving to the next milestone:
 Start with Milestone 0 in guided lessons:
 
 - Lesson 0.1: project structure and why each folder exists
-- Lesson 0.2: minimal Express backend and request flow
-- Lesson 0.3: `/health` endpoint and local verification
-- Lesson 0.4: Prisma setup and database connection basics
+- Lesson 0.2: backend package and entry file structure
+- Lesson 0.3: first runnable Express server
+- Lesson 0.4: `/health` endpoint and local verification
+- Lesson 0.5: Prisma setup and database connection basics
 - Lesson 1.1: `User` model and auth foundation
 
 ---
@@ -448,7 +450,8 @@ Start with Milestone 0 in guided lessons:
 ## Immediate Next Lessons
 
 - explain the intended project structure
-- set up the minimal Express backend
+- initialize the backend package and starter files
+- make the first Express server runnable
 - implement `/health`
 - verify the server locally
 - then move to Prisma and the `User` model

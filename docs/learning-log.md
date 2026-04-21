@@ -143,3 +143,30 @@ Use it to record each meaningful learning session in a compact format.
 ### Current Resume Point
 
 - next start from `Lesson 0.2 - minimal Express server and request flow`
+
+## 2026-04-22 - Session 007
+
+### Goal
+
+- complete `Lesson 0.2` through user hands-on practice
+
+### What Changed
+
+- verified that the user created `apps/server/package.json`
+- verified that the user created `apps/server/tsconfig.json`
+- verified that the user created `apps/server/src/index.ts`
+- updated `docs/learning-status.md` to move the project to `Lesson 0.3`
+- refined the lesson sequence in `plan.md` so a runnable Express server comes before the dedicated health endpoint lesson
+
+### Step Type
+
+- user-implemented
+
+### What We Learned
+
+- a backend server project needs basic configuration files before real runtime code can make sense
+- separating file setup from server runtime setup makes the learning steps easier to digest
+
+### Current Resume Point
+
+- next start from `Lesson 0.3 - first runnable Express server`
