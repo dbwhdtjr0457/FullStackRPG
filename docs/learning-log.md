@@ -1,0 +1,101 @@
+# Learning Log
+
+This file is append-only.
+Use it to record each meaningful learning session in a compact format.
+
+## 2026-04-22 - Session 001
+
+### Goal
+
+- establish a teaching-first workflow
+- make progress tracking easy for future Codex sessions
+
+### What Changed
+
+- updated `AGENT.md` so lessons follow `build -> why -> concept -> practice -> verify -> recap`
+- updated `plan.md` so milestones are treated as lesson sequences rather than single work sessions
+- added `docs/learning-status.md` as the current-state snapshot
+- added `docs/learning-log.md` as the session history
+
+### What We Learned
+
+- the project should be resumed from a small snapshot file, not by rereading the whole roadmap every time
+- automatic doc updates should happen at lesson boundaries so they do not interrupt the main learning flow
+
+### Current Resume Point
+
+- next start from `Lesson 0.1 - project structure and folder responsibilities`
+
+## 2026-04-22 - Session 002
+
+### Goal
+
+- complete `Lesson 0.1`
+- establish the initial project folder layout
+
+### What Changed
+
+- created `apps/web` for the future frontend app
+- created `apps/server` for the future backend API
+- created `prisma` for schema and migrations
+- added `docs/project-structure.md` to explain why each folder exists
+- updated `docs/learning-status.md` to move the project to `Lesson 0.2`
+
+### What We Learned
+
+- project structure is an early form of architecture, even before any code exists
+- separating responsibilities now makes later backend lessons easier to understand
+
+### Current Resume Point
+
+- next start from `Lesson 0.2 - minimal Express server and request flow`
+
+## 2026-04-22 - Session 003
+
+### Goal
+
+- complete `Lesson 0.2`
+- create the first runnable backend server
+
+### What Changed
+
+- initialized `apps/server/package.json`
+- installed `express`, `typescript`, `tsx`, `@types/node`, and `@types/express`
+- added `apps/server/tsconfig.json`
+- added `apps/server/src/index.ts` as the backend entry point
+- added a root `.gitignore` for server dependencies and build output
+- verified the server with `npm run build`, `npm run start`, and `curl http://localhost:3001`
+- updated `docs/learning-status.md` to move the project to `Lesson 0.3`
+
+### What We Learned
+
+- a backend server starts from a single entry file that creates the app and starts listening on a port
+- Express route handlers are just functions attached to an HTTP method and path
+- local verification should include both build success and an actual request/response check
+
+### Current Resume Point
+
+- next start from `Lesson 0.3 - health endpoint and local verification`
+
+## 2026-04-22 - Session 004
+
+### Goal
+
+- reset the repo to a true hands-on starting point
+- switch the learning mode from Codex-led implementation to user-led practice
+
+### What Changed
+
+- removed the Codex-created practice scaffolding in `apps/` and `prisma/`
+- removed the generated structure doc and `.gitignore` that were part of the Codex-led implementation pass
+- reset `docs/learning-status.md` so the project resumes from `Lesson 0.1`
+- updated `AGENT.md` and `plan.md` so Codex explains, assigns exercises, reviews, and only codes when explicitly asked
+
+### What We Learned
+
+- there is a real difference between seeing a solution and learning by implementing it directly
+- the default workflow should protect hands-on practice instead of replacing it
+
+### Current Resume Point
+
+- next start from `Lesson 0.1 - project structure and folder responsibilities`
