@@ -383,9 +383,9 @@ Recommended early sequence:
 2. backend package and entry file structure
 3. first runnable Express server
 4. `/health` endpoint and basic local run flow
-5. environment variables and database connection shape
-6. Prisma setup and first schema understanding
-7. `User` model and migration flow
+5. Prisma setup and generated files
+6. Prisma schema anatomy and first `User` model draft
+7. `User` model migration flow
 8. signup endpoint and password hashing
 9. login endpoint and token or cookie auth
 10. auth middleware and protected route behavior
@@ -442,7 +442,8 @@ Start with Milestone 0 in guided lessons:
 - Lesson 0.2: backend package and entry file structure
 - Lesson 0.3: first runnable Express server
 - Lesson 0.4: `/health` endpoint and local verification
-- Lesson 0.5: Prisma setup and database connection basics
+- Lesson 0.5: Prisma setup and generated files
+- Lesson 0.6: Prisma schema anatomy and first `User` model draft
 - Lesson 1.1: `User` model and auth foundation
 
 ---
@@ -454,4 +455,6 @@ Start with Milestone 0 in guided lessons:
 - make the first Express server runnable
 - implement `/health`
 - verify the server locally
-- then move to Prisma and the `User` model
+- initialize Prisma and understand the generated files
+- draft the first `User` model
+- then move to auth foundation

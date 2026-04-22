@@ -224,3 +224,31 @@ Use it to record each meaningful learning session in a compact format.
 ### Current Resume Point
 
 - next start from `Lesson 0.5 - Prisma setup and database connection basics`
+
+## 2026-04-22 - Session 010
+
+### Goal
+
+- complete `Lesson 0.5` through user hands-on practice
+
+### What Changed
+
+- verified that the user installed `prisma` and `@prisma/client` in `apps/server`
+- verified that the user initialized Prisma with PostgreSQL settings
+- verified the generated files `apps/server/prisma/schema.prisma`, `apps/server/prisma.config.ts`, and `apps/server/.env`
+- verified the step with `npx prisma validate` and `npx prisma generate`
+- updated `docs/learning-status.md` to move the project to `Lesson 0.6`
+- refined `plan.md` so the next Prisma step is learning the schema blocks and drafting the first model
+
+### Step Type
+
+- user-implemented
+
+### What We Learned
+
+- Prisma setup is not just a package install; it establishes the schema, config, environment variable shape, and generated client flow
+- there is a useful difference between initializing Prisma and actually defining the first application model
+
+### Current Resume Point
+
+- next start from `Lesson 0.6 - Prisma schema anatomy and first User model draft`
