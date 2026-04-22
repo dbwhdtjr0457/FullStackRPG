@@ -444,6 +444,7 @@ Start with Milestone 0 in guided lessons:
 - Lesson 0.4: `/health` endpoint and local verification
 - Lesson 0.5: Prisma setup and generated files
 - Lesson 0.6: Prisma schema anatomy and first `User` model draft
+- Lesson 0.7: `User` model migration flow
 - Lesson 1.1: `User` model and auth foundation
 
 ---
@@ -457,4 +458,5 @@ Start with Milestone 0 in guided lessons:
 - verify the server locally
 - initialize Prisma and understand the generated files
 - draft the first `User` model
+- create the first migration for `User`
 - then move to auth foundation

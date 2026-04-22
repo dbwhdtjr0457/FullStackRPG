@@ -1,9 +1,9 @@
 ---
 lastUpdated: 2026-04-22
 currentMilestone: "Milestone 0 - Setup"
-currentLesson: "Lesson 0.6 - Prisma schema anatomy and first User model draft"
-sessionState: "lesson_0_5_complete"
-overallProgress: "prisma_initialized"
+currentLesson: "Lesson 0.7 - User model migration flow"
+sessionState: "lesson_0_6_complete"
+overallProgress: "first_model_defined"
 ---
 
 # Learning Status
@@ -11,9 +11,9 @@ overallProgress: "prisma_initialized"
 ## Current Snapshot
 
 - Current milestone: `Milestone 0 - Setup`
-- Current lesson: `Lesson 0.6 - Prisma schema anatomy and first User model draft`
-- Current state: Prisma is installed in `apps/server`, the base schema/config/env files exist, and `prisma validate` plus `prisma generate` succeed
-- Resume point: explain the `generator`, `datasource`, and `model` blocks in `schema.prisma`, then have the user add the first `User` model
+- Current lesson: `Lesson 0.7 - User model migration flow`
+- Current state: `schema.prisma` now contains a valid first `User` model and Prisma Client can be generated from it
+- Resume point: explain how a Prisma model becomes a real database table, then have the user create the first migration for `User`
 
 ## Completed Lessons
 
@@ -24,6 +24,7 @@ overallProgress: "prisma_initialized"
 - On `2026-04-22`, `Lesson 0.3` was completed by user hands-on practice through building and running the first Express server
 - On `2026-04-22`, `Lesson 0.4` was completed by user hands-on practice through adding and verifying the `/health` endpoint
 - On `2026-04-22`, `Lesson 0.5` was completed by user hands-on practice through installing Prisma and generating the base setup files
+- On `2026-04-22`, `Lesson 0.6` was completed by user hands-on practice through adding the first `User` model to `schema.prisma`
 
 ## Concepts Already Covered
 
@@ -42,6 +43,9 @@ overallProgress: "prisma_initialized"
 - A backend step is more trustworthy when a dedicated verification route responds successfully
 - Prisma setup creates a schema file, config file, and environment variable template
 - `prisma validate` checks schema correctness and `prisma generate` creates the Prisma Client code used by the app
+- A Prisma `model` block is the source definition for an application entity and later maps to a database table
+- Attributes like `@id`, `@unique`, and `@default(...)` describe important database constraints and defaults
+- Generated Prisma model files are derived artifacts, while `schema.prisma` remains the source of truth
 
 ## Key Decisions
 
@@ -61,14 +65,15 @@ overallProgress: "prisma_initialized"
 - Keep the active Prisma setup inside `apps/server`
 - Keep Prisma environment variables out of git with `apps/server/.gitignore`
 - Generate Prisma Client into `apps/server/src/generated/prisma`
+- Treat `apps/server/prisma/schema.prisma` as the only file that should be edited for Prisma data modeling
 
 ## Next Lesson
 
-- What we will build: the first `User` model in `schema.prisma`
-- Why it matters: it is the first real description of application data and the starting point for auth-related persistence
-- Concept focus: `generator`, `datasource`, and `model` blocks, plus what `DATABASE_URL` means
-- Practice goal: the user adds a minimal `User` model and verifies the schema with Prisma
-- Done when: `schema.prisma` contains a valid first `User` model and the user can explain each top-level Prisma block
+- What we will build: the first migration for the `User` model
+- Why it matters: it turns the schema definition into a real database table instead of leaving it as code-only design
+- Concept focus: migration purpose, schema-to-database synchronization, and the difference between `validate`, `generate`, and `migrate`
+- Practice goal: the user creates the first migration and understands what files Prisma writes for DB history
+- Done when: the `User` model has a migration artifact and the user can explain how Prisma moves from schema code to database structure
 
 ## Open Questions
 

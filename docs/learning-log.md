@@ -252,3 +252,29 @@ Use it to record each meaningful learning session in a compact format.
 ### Current Resume Point
 
 - next start from `Lesson 0.6 - Prisma schema anatomy and first User model draft`
+
+## 2026-04-22 - Session 011
+
+### Goal
+
+- complete `Lesson 0.6` through user hands-on practice
+
+### What Changed
+
+- verified that the user added the first `User` model to `apps/server/prisma/schema.prisma`
+- verified the step with `npx prisma validate` and `npx prisma generate`
+- updated `docs/learning-status.md` to move the project to `Lesson 0.7`
+- refreshed `plan.md` current focus so the next step is the first migration flow
+
+### Step Type
+
+- user-implemented
+
+### What We Learned
+
+- `schema.prisma` is the source of truth for Prisma data modeling, while generated files are outputs
+- defining a model and turning that model into a real database table are separate learning steps
+
+### Current Resume Point
+
+- next start from `Lesson 0.7 - User model migration flow`
