@@ -1,9 +1,9 @@
 ---
 lastUpdated: 2026-04-22
 currentMilestone: "Milestone 0 - Setup"
-currentLesson: "Lesson 0.4 - /health endpoint and local verification"
-sessionState: "lesson_0_3_complete"
-overallProgress: "express_server_running"
+currentLesson: "Lesson 0.5 - Prisma setup and database connection basics"
+sessionState: "lesson_0_4_complete"
+overallProgress: "health_check_verified"
 ---
 
 # Learning Status
@@ -11,9 +11,9 @@ overallProgress: "express_server_running"
 ## Current Snapshot
 
 - Current milestone: `Milestone 0 - Setup`
-- Current lesson: `Lesson 0.4 - /health endpoint and local verification`
-- Current state: the backend now runs locally as an Express server and responds successfully from the root route
-- Resume point: explain why `/health` should exist separately from `/`, then have the user add a dedicated health check endpoint and verify it locally
+- Current lesson: `Lesson 0.5 - Prisma setup and database connection basics`
+- Current state: the backend now runs locally and exposes a dedicated `/health` endpoint for verification
+- Resume point: explain what Prisma does between the server and PostgreSQL, then have the user install Prisma and create the first schema setup files
 
 ## Completed Lessons
 
@@ -22,6 +22,7 @@ overallProgress: "express_server_running"
 - On `2026-04-22`, `Lesson 0.1` was completed by user hands-on practice through creating `apps/web`, `apps/server`, and `prisma`
 - On `2026-04-22`, `Lesson 0.2` was completed by user hands-on practice through creating `apps/server/package.json`, `apps/server/tsconfig.json`, and `apps/server/src/index.ts`
 - On `2026-04-22`, `Lesson 0.3` was completed by user hands-on practice through building and running the first Express server
+- On `2026-04-22`, `Lesson 0.4` was completed by user hands-on practice through adding and verifying the `/health` endpoint
 
 ## Concepts Already Covered
 
@@ -36,6 +37,8 @@ overallProgress: "express_server_running"
 - A Node.js backend becomes a real service only when a process starts listening on a port
 - Express routes map an HTTP method and path to a handler function
 - `build`, `start`, and local request checks are part of verifying a backend step
+- A health check endpoint should stay simple and separate from normal application routes
+- A backend step is more trustworthy when a dedicated verification route responds successfully
 
 ## Key Decisions
 
@@ -51,14 +54,15 @@ overallProgress: "express_server_running"
 - Use `apps/server/package.json`, `apps/server/tsconfig.json`, and `apps/server/src/index.ts` as the minimal backend starting layout
 - Use Express as the first server framework for the backend learning flow
 - Keep generated server artifacts out of git with a root `.gitignore`
+- Use `/health` as the dedicated local service verification route
 
 ## Next Lesson
 
-- What we will build: a dedicated `/health` endpoint
-- Why it matters: it gives us a stable route for service health checks without mixing that concern with user-facing or learning routes
-- Concept focus: endpoint purpose, health check conventions, and why verification routes are separated from normal application routes
-- Practice goal: the user adds `GET /health` and verifies that it returns a simple success payload
-- Done when: the backend responds successfully from `/health` and the user can explain why it exists separately from `/`
+- What we will build: the first Prisma setup for the backend
+- Why it matters: Prisma will become the bridge between Express route handlers and the PostgreSQL database
+- Concept focus: ORM basics, Prisma schema purpose, and where database structure is defined
+- Practice goal: the user installs Prisma, initializes the base setup, and understands what files Prisma adds
+- Done when: the project has the first Prisma setup files and the user can explain Prisma's role in the stack
 
 ## Open Questions
 

@@ -199,3 +199,28 @@ Use it to record each meaningful learning session in a compact format.
 ### Current Resume Point
 
 - next start from `Lesson 0.4 - /health endpoint and local verification`
+
+## 2026-04-22 - Session 009
+
+### Goal
+
+- complete `Lesson 0.4` through user hands-on practice
+
+### What Changed
+
+- verified that the user added `GET /health` in `apps/server/src/index.ts`
+- verified the step with `npm run build`, `npm run start`, and `curl http://localhost:3001/health`
+- updated `docs/learning-status.md` to move the project to `Lesson 0.5`
+
+### Step Type
+
+- user-implemented
+
+### What We Learned
+
+- health check routes should stay simple, predictable, and separate from general application routes
+- backend verification is clearer when there is a dedicated endpoint whose only job is to confirm service health
+
+### Current Resume Point
+
+- next start from `Lesson 0.5 - Prisma setup and database connection basics`
