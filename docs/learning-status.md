@@ -1,9 +1,9 @@
 ---
 lastUpdated: 2026-04-23
 currentMilestone: "Milestone 1 - Auth"
-currentLesson: "Lesson 1.1 - User model and auth foundation"
-sessionState: "lesson_0_7_complete"
-overallProgress: "setup_complete"
+currentLesson: "Lesson 1.2 - Signup persistence and password safety"
+sessionState: "lesson_1_1_complete"
+overallProgress: "signup_input_flow_ready"
 ---
 
 # Learning Status
@@ -11,9 +11,9 @@ overallProgress: "setup_complete"
 ## Current Snapshot
 
 - Current milestone: `Milestone 1 - Auth`
-- Current lesson: `Lesson 1.1 - User model and auth foundation`
-- Current state: the first `User` migration exists, Prisma reports the database schema is up to date, and the server still builds and responds on `/health`
-- Resume point: start the auth milestone by connecting the existing `User` model to the first signup flow and the request/response shape it will need
+- Current lesson: `Lesson 1.2 - Signup persistence and password safety`
+- Current state: the server accepts JSON signup requests, returns `400` when required fields are missing, returns `201` for the happy path, and still responds on `/health`
+- Resume point: connect the signup route to Prisma and introduce password hashing so a real user can be created safely
 
 ## Completed Lessons
 
@@ -26,6 +26,7 @@ overallProgress: "setup_complete"
 - On `2026-04-22`, `Lesson 0.5` was completed by user hands-on practice through installing Prisma and generating the base setup files
 - On `2026-04-22`, `Lesson 0.6` was completed by user hands-on practice through adding the first `User` model to `schema.prisma`
 - On `2026-04-23`, `Lesson 0.7` was completed by user hands-on practice through creating and understanding the first `User` migration
+- On `2026-04-23`, `Lesson 1.1` was completed by user hands-on practice through adding the first JSON signup route and request validation flow
 
 ## Concepts Already Covered
 
@@ -51,6 +52,9 @@ overallProgress: "setup_complete"
 - Migration files are shared database history, not throwaway local artifacts
 - `validate`, `generate`, and `migrate` serve different roles and should not be mentally grouped as the same kind of command
 - `prisma migrate status` is a useful verification step for checking whether local migration history matches the database state
+- `express.json()` is required before Express can reliably read JSON request bodies from `req.body`
+- A route can be useful before it reaches the database if it already defines the API contract and failure/success response shape
+- Returning `400 Bad Request` for missing required fields is part of making an API predictable to clients
 
 ## Key Decisions
 
@@ -75,11 +79,11 @@ overallProgress: "setup_complete"
 
 ## Next Lesson
 
-- What we will build: the first auth foundation around the existing `User` model
-- Why it matters: a browser RPG needs user identity before it can safely attach saved progress, characters, or battle history to the right person
-- Concept focus: request body handling, route responsibility, and how API input will map onto the existing user table
-- Practice goal: prepare the backend for the first signup flow and understand the data path from HTTP request to persisted user record
-- Done when: the server is ready to accept signup input and the user can explain the basic signup flow from request to database
+- What we will build: real user creation behind the signup route
+- Why it matters: a signup endpoint is only useful when it can safely turn valid input into a stored user record
+- Concept focus: Prisma `create`, why passwords must be hashed instead of stored raw, and where the database write belongs in the route flow
+- Practice goal: create the first persisted user through the signup API without storing a plain-text password
+- Done when: a valid signup request creates a user record in PostgreSQL using Prisma and the password is not saved in raw form
 
 ## Open Questions
 

@@ -446,6 +446,7 @@ Start with Milestone 0 in guided lessons:
 - Lesson 0.6: Prisma schema anatomy and first `User` model draft
 - Lesson 0.7: `User` model migration flow
 - Lesson 1.1: `User` model and auth foundation
+- Lesson 1.2: signup persistence and password safety
 
 ---
 
@@ -459,4 +460,5 @@ Start with Milestone 0 in guided lessons:
 - initialize Prisma and understand the generated files
 - draft the first `User` model
 - create the first migration for `User`
-- then move to auth foundation
+- define the first signup request/response flow
+- persist a user safely with hashed password

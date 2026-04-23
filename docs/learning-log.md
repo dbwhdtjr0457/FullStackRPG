@@ -305,3 +305,31 @@ Use it to record each meaningful learning session in a compact format.
 ### Current Resume Point
 
 - next start from `Lesson 1.1 - User model and auth foundation`
+
+## 2026-04-23 - Session 013
+
+### Goal
+
+- complete `Lesson 1.1` through user hands-on practice
+
+### What Changed
+
+- verified that the user added `express.json()` and the first `POST /auth/signup` route in `apps/server/src/index.ts`
+- verified the step with `npm run build`
+- verified API behavior with `POST /auth/signup` returning `400` for missing fields and `201` for valid input
+- verified the server still responds on `GET /health`
+- updated `docs/learning-status.md` to move the project to `Lesson 1.2`
+
+### Step Type
+
+- user-implemented
+
+### What We Learned
+
+- request body parsing must be enabled explicitly before JSON input is available in Express handlers
+- a useful first auth step is defining the request and response contract before adding database persistence
+- input validation at the route boundary prevents bad requests from leaking deeper into the backend flow
+
+### Current Resume Point
+
+- next start from `Lesson 1.2 - Signup persistence and password safety`
