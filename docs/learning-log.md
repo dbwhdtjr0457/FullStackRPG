@@ -362,3 +362,31 @@ Use it to record each meaningful learning session in a compact format.
 ### Current Resume Point
 
 - next start from `Lesson 1.3 - Login credential verification`
+
+## 2026-04-24 - Session 015
+
+### Goal
+
+- complete `Lesson 1.3` through user hands-on practice
+
+### What Changed
+
+- verified that the user added a `verifyPassword` helper and the first `POST /auth/login` route in `apps/server/src/index.ts`
+- verified the step with `npm run build`
+- verified API behavior with `POST /auth/login` returning `400` for missing fields, `200` for valid credentials, and `401` for both wrong-password and missing-user cases
+- verified the login checks against a freshly created signup user while the server still responded on `GET /health`
+- updated `docs/learning-status.md` to move the project to `Lesson 1.4`
+
+### Step Type
+
+- user-implemented
+
+### What We Learned
+
+- password verification is not a plain string comparison; the server must reuse the stored salt and recompute the hash
+- a login route should avoid leaking whether the email or the password was the incorrect part of the credentials
+- once signup and login verification are both working, the next auth step naturally becomes carrying identity across future requests
+
+### Current Resume Point
+
+- next start from `Lesson 1.4 - JWT issuance basics`

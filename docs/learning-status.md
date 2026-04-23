@@ -1,9 +1,9 @@
 ---
-lastUpdated: 2026-04-23
+lastUpdated: 2026-04-24
 currentMilestone: "Milestone 1 - Auth"
-currentLesson: "Lesson 1.3 - Login credential verification"
-sessionState: "lesson_1_2_complete"
-overallProgress: "signup_persisted_user_ready"
+currentLesson: "Lesson 1.4 - JWT issuance basics"
+sessionState: "lesson_1_3_complete"
+overallProgress: "login_verification_ready"
 ---
 
 # Learning Status
@@ -11,9 +11,9 @@ overallProgress: "signup_persisted_user_ready"
 ## Current Snapshot
 
 - Current milestone: `Milestone 1 - Auth`
-- Current lesson: `Lesson 1.3 - Login credential verification`
-- Current state: the signup route creates real users in PostgreSQL through Prisma, stores a hashed password instead of plain text, rejects duplicate emails with `409`, and still responds on `/health`
-- Resume point: add a login route that reads a stored `passwordHash`, verifies the submitted password, and returns the right failure or success response
+- Current lesson: `Lesson 1.4 - JWT issuance basics`
+- Current state: the login route verifies stored password hashes correctly, returns `400` for missing login input, returns `401` for invalid credentials, returns `200` for a valid match, and still responds on `/health`
+- Resume point: keep the verified login flow and add a signed token to successful logins so later protected routes can identify the current user
 
 ## Completed Lessons
 
@@ -28,6 +28,7 @@ overallProgress: "signup_persisted_user_ready"
 - On `2026-04-23`, `Lesson 0.7` was completed by user hands-on practice through creating and understanding the first `User` migration
 - On `2026-04-23`, `Lesson 1.1` was completed by user hands-on practice through adding the first JSON signup route and request validation flow
 - On `2026-04-23`, `Lesson 1.2` was completed by user hands-on practice through persisting signup data with Prisma and hashing the password before storage
+- On `2026-04-24`, `Lesson 1.3` was completed by user hands-on practice through verifying login credentials against stored password hashes
 
 ## Concepts Already Covered
 
@@ -61,6 +62,9 @@ overallProgress: "signup_persisted_user_ready"
 - Application runtime code may need its own `dotenv` loading even when Prisma CLI config already imports `dotenv/config`
 - A signup route should store `passwordHash`, never the raw password string
 - `409 Conflict` is an appropriate response when a unique field such as email is already taken
+- Login verification reuses the stored salt from `passwordHash` and hashes the submitted password again before comparing
+- `401 Unauthorized` is a better fit than separate user-not-found and wrong-password messages when validating credentials
+- A login response should return safe user fields only and continue hiding `passwordHash`
 
 ## Key Decisions
 
@@ -83,17 +87,17 @@ overallProgress: "signup_persisted_user_ready"
 - Treat `apps/server/prisma/schema.prisma` as the only file that should be edited for Prisma data modeling
 - Use `DIRECT_URL` in `apps/server/prisma.config.ts` for Prisma schema operations against the current PostgreSQL setup
 - Use `PrismaPg` with `DATABASE_URL` in application runtime code for the current PostgreSQL connection path
+- Use JWTs as the first auth transport so protected-route logic can be taught with explicit request headers before cookie handling
 
 ## Next Lesson
 
-- What we will build: the first real login credential check
-- Why it matters: creating accounts is only half of auth; users also need a way to prove who they are when they come back
-- Concept focus: reading the stored user by email, verifying the submitted password against the saved hash, and returning `401` for invalid credentials
-- Practice goal: add a login route that can distinguish between valid and invalid credentials without introducing tokens yet
-- Done when: `POST /auth/login` accepts email and password, returns success for a correct match, and rejects wrong email or password with the appropriate error response
+- What we will build: the first JWT issued from a successful login
+- Why it matters: after credentials are verified, the backend needs a portable way to remember who the user is on later requests
+- Concept focus: token payload shape, signing with a server secret, and why a JWT is different from returning raw user data alone
+- Practice goal: make successful login return a signed JWT together with safe user info
+- Done when: `POST /auth/login` still verifies credentials correctly and now returns a signed token that includes enough identity data for a later auth middleware step
 
 ## Open Questions
 
 - No blocker yet
 - Unless the repository reveals a better constraint, keep the planned stack as `React or Next.js + Express + Prisma + PostgreSQL`
-- Decide in Milestone 1 whether auth should use JWTs or a simpler cookie-based flow for the first implementation

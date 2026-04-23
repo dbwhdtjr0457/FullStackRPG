@@ -14,6 +14,7 @@ const prisma = new PrismaClient({
     adapter
 })
 
+// ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 // functions
 
 function hashPassword(password: string) {
@@ -22,12 +23,19 @@ function hashPassword(password: string) {
     return `${salt}:${hash}`
 }
 
+function verifyPassword(password: string, storedPasswordHash: string) {
+    const [salt, storedHash] = storedPasswordHash.split(':');
+    const hash = scryptSync(password, salt, 64).toString("hex");
+    return hash === storedHash;
+}
+
+// ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 // server logics
 
 app.use(express.json());
 
 app.post("/auth/signup", async (_req, res) => {
-    const {email, password} = _req.body;
+    const { email, password } = _req.body;
 
     // 이메일, 비밀번호 존재 확인
     if (!email || !password) {
@@ -65,11 +73,38 @@ app.post("/auth/signup", async (_req, res) => {
 })
 
 app.get("/", (_req, res) => {
-    res.json({message: "서버 작동 중!"});
+    res.json({ message: "서버 작동 중!" });
 })
 
 app.get("/health", (_req, res) => {
-    res.json({ok: true});
+    res.json({ ok: true });
+})
+
+app.post("/auth/login", async (_req, res) => {
+    const { email, password } = _req.body;
+
+    if (!email || !password) {
+        return res.status(400).json({
+            message: "로그인: 이메일이나 비밀번호 없음!"
+        });
+    }
+
+    const user = await prisma.user.findUnique({
+        where: { email }
+    })
+
+    if (!user || !verifyPassword(password, user.passwordHash)) {
+        return res.status(401).json({
+            message: "로그인: 유저가 없거나 비밀번호 틀림!"
+        });
+    }
+
+    return res.status(200).json({
+        message: "로그인: 성공!",
+        id: user.id,
+        email: user.email,
+        createdAt: user.createdAt,
+    })
 })
 
 app.listen(PORT, () => {
