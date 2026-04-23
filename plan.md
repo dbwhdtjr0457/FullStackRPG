@@ -447,6 +447,7 @@ Start with Milestone 0 in guided lessons:
 - Lesson 0.7: `User` model migration flow
 - Lesson 1.1: `User` model and auth foundation
 - Lesson 1.2: signup persistence and password safety
+- Lesson 1.3: login credential verification
 
 ---
 
@@ -462,3 +463,4 @@ Start with Milestone 0 in guided lessons:
 - create the first migration for `User`
 - define the first signup request/response flow
 - persist a user safely with hashed password
+- verify login credentials against the stored password hash

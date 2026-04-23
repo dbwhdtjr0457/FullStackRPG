@@ -333,3 +333,32 @@ Use it to record each meaningful learning session in a compact format.
 ### Current Resume Point
 
 - next start from `Lesson 1.2 - Signup persistence and password safety`
+
+## 2026-04-23 - Session 014
+
+### Goal
+
+- complete `Lesson 1.2` through user hands-on practice
+
+### What Changed
+
+- verified that the user connected the signup route to Prisma using the generated client and PostgreSQL adapter
+- verified that the user loads environment variables in application runtime before creating the Prisma client
+- verified the step with `npm run build`
+- verified API behavior with `POST /auth/signup` returning `400` for missing fields, `201` for a new user, and `409` for a duplicate email
+- verified directly from PostgreSQL that the created user record stores `passwordHash` instead of a plain password
+- updated `docs/learning-status.md` to move the project to `Lesson 1.3`
+
+### Step Type
+
+- user-implemented
+
+### What We Learned
+
+- a Prisma schema and generated client are not enough by themselves; application runtime code must also construct the client with the correct connection setup
+- password safety starts at account creation time, not later in the auth flow
+- login can be taught as a separate lesson once signup persistence and hashing are already trustworthy
+
+### Current Resume Point
+
+- next start from `Lesson 1.3 - Login credential verification`

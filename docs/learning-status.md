@@ -1,9 +1,9 @@
 ---
 lastUpdated: 2026-04-23
 currentMilestone: "Milestone 1 - Auth"
-currentLesson: "Lesson 1.2 - Signup persistence and password safety"
-sessionState: "lesson_1_1_complete"
-overallProgress: "signup_input_flow_ready"
+currentLesson: "Lesson 1.3 - Login credential verification"
+sessionState: "lesson_1_2_complete"
+overallProgress: "signup_persisted_user_ready"
 ---
 
 # Learning Status
@@ -11,9 +11,9 @@ overallProgress: "signup_input_flow_ready"
 ## Current Snapshot
 
 - Current milestone: `Milestone 1 - Auth`
-- Current lesson: `Lesson 1.2 - Signup persistence and password safety`
-- Current state: the server accepts JSON signup requests, returns `400` when required fields are missing, returns `201` for the happy path, and still responds on `/health`
-- Resume point: connect the signup route to Prisma and introduce password hashing so a real user can be created safely
+- Current lesson: `Lesson 1.3 - Login credential verification`
+- Current state: the signup route creates real users in PostgreSQL through Prisma, stores a hashed password instead of plain text, rejects duplicate emails with `409`, and still responds on `/health`
+- Resume point: add a login route that reads a stored `passwordHash`, verifies the submitted password, and returns the right failure or success response
 
 ## Completed Lessons
 
@@ -27,6 +27,7 @@ overallProgress: "signup_input_flow_ready"
 - On `2026-04-22`, `Lesson 0.6` was completed by user hands-on practice through adding the first `User` model to `schema.prisma`
 - On `2026-04-23`, `Lesson 0.7` was completed by user hands-on practice through creating and understanding the first `User` migration
 - On `2026-04-23`, `Lesson 1.1` was completed by user hands-on practice through adding the first JSON signup route and request validation flow
+- On `2026-04-23`, `Lesson 1.2` was completed by user hands-on practice through persisting signup data with Prisma and hashing the password before storage
 
 ## Concepts Already Covered
 
@@ -55,6 +56,11 @@ overallProgress: "signup_input_flow_ready"
 - `express.json()` is required before Express can reliably read JSON request bodies from `req.body`
 - A route can be useful before it reaches the database if it already defines the API contract and failure/success response shape
 - Returning `400 Bad Request` for missing required fields is part of making an API predictable to clients
+- Prisma's generated client in this project is imported from `src/generated/prisma`, not from the default `@prisma/client` runtime entry
+- Prisma 7's driver adapter flow can require constructing `PrismaClient` with an adapter such as `PrismaPg`
+- Application runtime code may need its own `dotenv` loading even when Prisma CLI config already imports `dotenv/config`
+- A signup route should store `passwordHash`, never the raw password string
+- `409 Conflict` is an appropriate response when a unique field such as email is already taken
 
 ## Key Decisions
 
@@ -76,14 +82,15 @@ overallProgress: "signup_input_flow_ready"
 - Generate Prisma Client into `apps/server/src/generated/prisma`
 - Treat `apps/server/prisma/schema.prisma` as the only file that should be edited for Prisma data modeling
 - Use `DIRECT_URL` in `apps/server/prisma.config.ts` for Prisma schema operations against the current PostgreSQL setup
+- Use `PrismaPg` with `DATABASE_URL` in application runtime code for the current PostgreSQL connection path
 
 ## Next Lesson
 
-- What we will build: real user creation behind the signup route
-- Why it matters: a signup endpoint is only useful when it can safely turn valid input into a stored user record
-- Concept focus: Prisma `create`, why passwords must be hashed instead of stored raw, and where the database write belongs in the route flow
-- Practice goal: create the first persisted user through the signup API without storing a plain-text password
-- Done when: a valid signup request creates a user record in PostgreSQL using Prisma and the password is not saved in raw form
+- What we will build: the first real login credential check
+- Why it matters: creating accounts is only half of auth; users also need a way to prove who they are when they come back
+- Concept focus: reading the stored user by email, verifying the submitted password against the saved hash, and returning `401` for invalid credentials
+- Practice goal: add a login route that can distinguish between valid and invalid credentials without introducing tokens yet
+- Done when: `POST /auth/login` accepts email and password, returns success for a correct match, and rejects wrong email or password with the appropriate error response
 
 ## Open Questions
 
