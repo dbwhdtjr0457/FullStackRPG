@@ -1,19 +1,19 @@
 ---
-lastUpdated: 2026-04-22
-currentMilestone: "Milestone 0 - Setup"
-currentLesson: "Lesson 0.7 - User model migration flow"
-sessionState: "lesson_0_6_complete"
-overallProgress: "first_model_defined"
+lastUpdated: 2026-04-23
+currentMilestone: "Milestone 1 - Auth"
+currentLesson: "Lesson 1.1 - User model and auth foundation"
+sessionState: "lesson_0_7_complete"
+overallProgress: "setup_complete"
 ---
 
 # Learning Status
 
 ## Current Snapshot
 
-- Current milestone: `Milestone 0 - Setup`
-- Current lesson: `Lesson 0.7 - User model migration flow`
-- Current state: `schema.prisma` now contains a valid first `User` model and Prisma Client can be generated from it
-- Resume point: explain how a Prisma model becomes a real database table, then have the user create the first migration for `User`
+- Current milestone: `Milestone 1 - Auth`
+- Current lesson: `Lesson 1.1 - User model and auth foundation`
+- Current state: the first `User` migration exists, Prisma reports the database schema is up to date, and the server still builds and responds on `/health`
+- Resume point: start the auth milestone by connecting the existing `User` model to the first signup flow and the request/response shape it will need
 
 ## Completed Lessons
 
@@ -25,6 +25,7 @@ overallProgress: "first_model_defined"
 - On `2026-04-22`, `Lesson 0.4` was completed by user hands-on practice through adding and verifying the `/health` endpoint
 - On `2026-04-22`, `Lesson 0.5` was completed by user hands-on practice through installing Prisma and generating the base setup files
 - On `2026-04-22`, `Lesson 0.6` was completed by user hands-on practice through adding the first `User` model to `schema.prisma`
+- On `2026-04-23`, `Lesson 0.7` was completed by user hands-on practice through creating and understanding the first `User` migration
 
 ## Concepts Already Covered
 
@@ -46,6 +47,10 @@ overallProgress: "first_model_defined"
 - A Prisma `model` block is the source definition for an application entity and later maps to a database table
 - Attributes like `@id`, `@unique`, and `@default(...)` describe important database constraints and defaults
 - Generated Prisma model files are derived artifacts, while `schema.prisma` remains the source of truth
+- `prisma migrate dev` turns schema changes into versioned migration files and applies them to the database
+- Migration files are shared database history, not throwaway local artifacts
+- `validate`, `generate`, and `migrate` serve different roles and should not be mentally grouped as the same kind of command
+- `prisma migrate status` is a useful verification step for checking whether local migration history matches the database state
 
 ## Key Decisions
 
@@ -66,16 +71,18 @@ overallProgress: "first_model_defined"
 - Keep Prisma environment variables out of git with `apps/server/.gitignore`
 - Generate Prisma Client into `apps/server/src/generated/prisma`
 - Treat `apps/server/prisma/schema.prisma` as the only file that should be edited for Prisma data modeling
+- Use `DIRECT_URL` in `apps/server/prisma.config.ts` for Prisma schema operations against the current PostgreSQL setup
 
 ## Next Lesson
 
-- What we will build: the first migration for the `User` model
-- Why it matters: it turns the schema definition into a real database table instead of leaving it as code-only design
-- Concept focus: migration purpose, schema-to-database synchronization, and the difference between `validate`, `generate`, and `migrate`
-- Practice goal: the user creates the first migration and understands what files Prisma writes for DB history
-- Done when: the `User` model has a migration artifact and the user can explain how Prisma moves from schema code to database structure
+- What we will build: the first auth foundation around the existing `User` model
+- Why it matters: a browser RPG needs user identity before it can safely attach saved progress, characters, or battle history to the right person
+- Concept focus: request body handling, route responsibility, and how API input will map onto the existing user table
+- Practice goal: prepare the backend for the first signup flow and understand the data path from HTTP request to persisted user record
+- Done when: the server is ready to accept signup input and the user can explain the basic signup flow from request to database
 
 ## Open Questions
 
 - No blocker yet
 - Unless the repository reveals a better constraint, keep the planned stack as `React or Next.js + Express + Prisma + PostgreSQL`
+- Decide in Milestone 1 whether auth should use JWTs or a simpler cookie-based flow for the first implementation

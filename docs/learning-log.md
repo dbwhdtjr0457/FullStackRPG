@@ -278,3 +278,30 @@ Use it to record each meaningful learning session in a compact format.
 ### Current Resume Point
 
 - next start from `Lesson 0.7 - User model migration flow`
+
+## 2026-04-23 - Session 012
+
+### Goal
+
+- complete `Lesson 0.7` through user hands-on practice
+
+### What Changed
+
+- verified that the user created the first migration files in `apps/server/prisma/migrations`
+- verified the migration step with `npx prisma validate`, `npx prisma generate`, and `npx prisma migrate status`
+- verified the repository still works with `npm run build`, `npm run start`, and `curl http://localhost:3001/health`
+- updated `docs/learning-status.md` to move the project to `Lesson 1.1`
+
+### Step Type
+
+- user-implemented
+
+### What We Learned
+
+- `schema.prisma` describes the intended data model, while migration files record the concrete SQL history that moves the database toward that model
+- `generate` creates application-side Prisma tooling, but only migration commands change the database structure
+- a setup milestone is more trustworthy when both database status and application health are verified before moving on
+
+### Current Resume Point
+
+- next start from `Lesson 1.1 - User model and auth foundation`
