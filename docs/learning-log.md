@@ -390,3 +390,32 @@ Use it to record each meaningful learning session in a compact format.
 ### Current Resume Point
 
 - next start from `Lesson 1.4 - JWT issuance basics`
+
+## 2026-04-24 - Session 016
+
+### Goal
+
+- complete `Lesson 1.4` through user hands-on practice
+
+### What Changed
+
+- verified that the user added `jsonwebtoken` dependencies and a `JWT_SECRET` environment variable
+- verified that the user updated `POST /auth/login` to sign and return a JWT after successful credential verification
+- verified the step with `npm run build`
+- verified API behavior with `POST /auth/login` still returning `400` for missing fields, `401` for invalid credentials, and now returning a `token` on success
+- verified the returned token signature with `JWT_SECRET` and confirmed the payload only contains safe identity fields plus standard JWT timestamps
+- updated `docs/learning-status.md` to move the project to `Lesson 1.5`
+
+### Step Type
+
+- user-implemented
+
+### What We Learned
+
+- login verification and token issuance are separate concerns, even when they happen in the same route
+- a JWT is useful because the server can later verify its signature without storing separate session state
+- signing a token is only the beginning; the next step is teaching the backend how to read and trust that token on protected routes
+
+### Current Resume Point
+
+- next start from `Lesson 1.5 - JWT auth middleware basics`

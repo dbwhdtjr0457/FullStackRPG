@@ -449,6 +449,7 @@ Start with Milestone 0 in guided lessons:
 - Lesson 1.2: signup persistence and password safety
 - Lesson 1.3: login credential verification
 - Lesson 1.4: JWT issuance basics
+- Lesson 1.5: JWT auth middleware basics
 
 ---
 
@@ -466,3 +467,4 @@ Start with Milestone 0 in guided lessons:
 - persist a user safely with hashed password
 - verify login credentials against the stored password hash
 - issue the first JWT from successful login
+- verify JWTs from an Authorization header in middleware

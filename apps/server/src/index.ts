@@ -1,5 +1,6 @@
 import "dotenv/config";
 import express from "express";
+import jwt from "jsonwebtoken";
 import { randomBytes, scryptSync } from "node:crypto";
 import { PrismaClient } from "./generated/prisma/client";
 import { PrismaPg } from "@prisma/adapter-pg";
@@ -99,11 +100,20 @@ app.post("/auth/login", async (_req, res) => {
         });
     }
 
+    const token = jwt.sign(
+        { sub: user.id, email: user.email },
+        process.env.JWT_SECRET!,
+        { expiresIn: "1h" }
+    )
+
     return res.status(200).json({
         message: "로그인: 성공!",
-        id: user.id,
-        email: user.email,
-        createdAt: user.createdAt,
+        token,
+        user: {
+            id: user.id,
+            email: user.email,
+            createdAt: user.createdAt,
+        }
     })
 })
 

@@ -1,9 +1,9 @@
 ---
 lastUpdated: 2026-04-24
 currentMilestone: "Milestone 1 - Auth"
-currentLesson: "Lesson 1.4 - JWT issuance basics"
-sessionState: "lesson_1_3_complete"
-overallProgress: "login_verification_ready"
+currentLesson: "Lesson 1.5 - JWT auth middleware basics"
+sessionState: "lesson_1_4_complete"
+overallProgress: "jwt_issuance_ready"
 ---
 
 # Learning Status
@@ -11,9 +11,9 @@ overallProgress: "login_verification_ready"
 ## Current Snapshot
 
 - Current milestone: `Milestone 1 - Auth`
-- Current lesson: `Lesson 1.4 - JWT issuance basics`
-- Current state: the login route verifies stored password hashes correctly, returns `400` for missing login input, returns `401` for invalid credentials, returns `200` for a valid match, and still responds on `/health`
-- Resume point: keep the verified login flow and add a signed token to successful logins so later protected routes can identify the current user
+- Current lesson: `Lesson 1.5 - JWT auth middleware basics`
+- Current state: the login route still verifies credentials correctly, now returns a signed JWT on success, keeps `401` for invalid credentials, and still responds on `/health`
+- Resume point: read the JWT from an `Authorization` header, verify it with `JWT_SECRET`, and attach current-user identity to protected requests
 
 ## Completed Lessons
 
@@ -29,6 +29,7 @@ overallProgress: "login_verification_ready"
 - On `2026-04-23`, `Lesson 1.1` was completed by user hands-on practice through adding the first JSON signup route and request validation flow
 - On `2026-04-23`, `Lesson 1.2` was completed by user hands-on practice through persisting signup data with Prisma and hashing the password before storage
 - On `2026-04-24`, `Lesson 1.3` was completed by user hands-on practice through verifying login credentials against stored password hashes
+- On `2026-04-24`, `Lesson 1.4` was completed by user hands-on practice through issuing the first JWT from a successful login
 
 ## Concepts Already Covered
 
@@ -65,6 +66,9 @@ overallProgress: "login_verification_ready"
 - Login verification reuses the stored salt from `passwordHash` and hashes the submitted password again before comparing
 - `401 Unauthorized` is a better fit than separate user-not-found and wrong-password messages when validating credentials
 - A login response should return safe user fields only and continue hiding `passwordHash`
+- A JWT is a signed token, not an encrypted container, so payloads should avoid sensitive data
+- A successful login can return both safe user info and a signed JWT for later authenticated requests
+- Common JWT payload fields such as `sub`, `iat`, and `exp` are enough for the first authentication flow
 
 ## Key Decisions
 
@@ -88,14 +92,15 @@ overallProgress: "login_verification_ready"
 - Use `DIRECT_URL` in `apps/server/prisma.config.ts` for Prisma schema operations against the current PostgreSQL setup
 - Use `PrismaPg` with `DATABASE_URL` in application runtime code for the current PostgreSQL connection path
 - Use JWTs as the first auth transport so protected-route logic can be taught with explicit request headers before cookie handling
+- Keep `JWT_SECRET` in `apps/server/.env` and sign the first login token with a one-hour expiry
 
 ## Next Lesson
 
-- What we will build: the first JWT issued from a successful login
-- Why it matters: after credentials are verified, the backend needs a portable way to remember who the user is on later requests
-- Concept focus: token payload shape, signing with a server secret, and why a JWT is different from returning raw user data alone
-- Practice goal: make successful login return a signed JWT together with safe user info
-- Done when: `POST /auth/login` still verifies credentials correctly and now returns a signed token that includes enough identity data for a later auth middleware step
+- What we will build: the first middleware that verifies a Bearer token
+- Why it matters: a token only becomes useful once protected routes can read it and trust the identity inside it
+- Concept focus: `Authorization: Bearer ...` parsing, JWT verification, and attaching auth data onto the request object
+- Practice goal: create a reusable middleware that rejects missing or invalid tokens before protected logic runs
+- Done when: a protected route can reject unauthenticated requests with `401` and accept a valid JWT by reading the identity from the verified token
 
 ## Open Questions
 
