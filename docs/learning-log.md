@@ -449,3 +449,33 @@ Use it to record each meaningful learning session in a compact format.
 ### Current Resume Point
 
 - next start from `Lesson 2.1 - Character model and ownership basics`
+
+## 2026-04-26 - Session 018
+
+### Goal
+
+- complete `Lesson 2.1` through user hands-on practice
+
+### What Changed
+
+- verified that the user added a `Character` model to `apps/server/prisma/schema.prisma`
+- verified that `User` now has an optional one-to-one `character` relation
+- verified that `Character.userId` is unique, so one user can own at most one character
+- verified the generated migration creates the `Character` table, unique index, and foreign key
+- verified the step with `npx prisma validate`, `npx prisma migrate status`, `npx prisma generate`, and `npm run build`
+- updated `docs/learning-status.md` to move the project to `Lesson 2.2`
+
+### Step Type
+
+- user-implemented, Codex-verified
+
+### What We Learned
+
+- authentication identifies the player, but character data stores the player's game state
+- database relations are how persistent game data stays connected to the owning user
+- `@unique` on a foreign key is the important rule that turns this into a one-to-one relationship
+- migration SQL is the concrete database history produced from the Prisma schema change
+
+### Current Resume Point
+
+- next start from `Lesson 2.2 - Current character API basics`

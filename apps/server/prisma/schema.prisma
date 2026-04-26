@@ -17,4 +17,22 @@ model User {
   email        String   @unique
   passwordHash String
   createdAt    DateTime @default(now())
+  character    Character?
+}
+
+model Character {
+  id        Int      @id @default(autoincrement())
+  name      String
+  level     Int      @default(1)
+  exp       Int      @default(0)
+  hp        Int      @default(30)
+  maxHp     Int      @default(30)
+  attack    Int      @default(5)
+  defense   Int      @default(2)
+  gold      Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  userId    Int      @unique
+  user      User     @relation(fields: [userId], references: [id])
 }

@@ -1,9 +1,9 @@
 ---
 lastUpdated: 2026-04-26
 currentMilestone: "Milestone 2 - Character"
-currentLesson: "Lesson 2.1 - Character model and ownership basics"
-sessionState: "lesson_1_5_complete"
-overallProgress: "auth_milestone_complete"
+currentLesson: "Lesson 2.2 - Current character API basics"
+sessionState: "lesson_2_1_complete"
+overallProgress: "character_schema_ready"
 ---
 
 # Learning Status
@@ -11,9 +11,9 @@ overallProgress: "auth_milestone_complete"
 ## Current Snapshot
 
 - Current milestone: `Milestone 2 - Character`
-- Current lesson: `Lesson 2.1 - Character model and ownership basics`
-- Current state: the auth milestone is complete; signup, login, JWT issuance, auth middleware, and the protected `/me` route have all been verified
-- Resume point: define the first `Character` model and connect it to `User` so each logged-in user can own persistent RPG character data
+- Current lesson: `Lesson 2.2 - Current character API basics`
+- Current state: the `Character` model has been added, migrated, generated, and built successfully; each user can own at most one character through `Character.userId @unique`
+- Resume point: add the first protected character endpoint that uses the verified JWT identity to create or read the current user's character
 
 ## Completed Lessons
 
@@ -31,6 +31,7 @@ overallProgress: "auth_milestone_complete"
 - On `2026-04-24`, `Lesson 1.3` was completed by user hands-on practice through verifying login credentials against stored password hashes
 - On `2026-04-24`, `Lesson 1.4` was completed by user hands-on practice through issuing the first JWT from a successful login
 - On `2026-04-26`, `Lesson 1.5` was completed by user hands-on practice and jointly verified through adding JWT auth middleware and a protected `/me` route
+- On `2026-04-26`, `Lesson 2.1` was completed by user hands-on practice through adding and migrating the first `Character` model
 
 ## Concepts Already Covered
 
@@ -75,6 +76,11 @@ overallProgress: "auth_milestone_complete"
 - `jwt.verify(...)` both checks the signature and returns the trusted identity payload when the token is valid
 - `res.locals` can carry request-scoped server data, such as verified auth identity, from middleware to later route handlers
 - Strict TypeScript requires explicit types for standalone middleware parameters such as `Request`, `Response`, and `NextFunction`
+- A database relation connects two models so one record can belong to another record
+- A one-to-one relation can be represented with an optional relation field on one side and a unique foreign key on the other side
+- `Character.userId @unique` means a single user cannot have multiple character rows
+- Foreign keys let the database enforce ownership links instead of leaving that rule only in application code
+- `@updatedAt` lets Prisma refresh a timestamp automatically whenever the row changes
 
 ## Key Decisions
 
@@ -100,14 +106,16 @@ overallProgress: "auth_milestone_complete"
 - Use JWTs as the first auth transport so protected-route logic can be taught with explicit request headers before cookie handling
 - Keep `JWT_SECRET` in `apps/server/.env` and sign the first login token with a one-hour expiry
 - Store verified JWT identity in `res.locals.auth` for the first protected-route implementation
+- Model the first RPG character as a one-to-one optional `User.character` relation
+- Store character progression fields directly on `Character` for the first simple MVP slice
 
 ## Next Lesson
 
-- What we will build: the first persistent RPG character model
-- Why it matters: authentication tells us who the player is, but the game needs character data to save progression for that player
-- Concept focus: one-to-one database relations, ownership, and querying records that belong to the current user
-- Practice goal: add a `Character` model related to `User`, then prepare the first migration for that relationship
-- Done when: Prisma validates the schema and the database has a character table connected to users
+- What we will build: a protected endpoint for the current user's character
+- Why it matters: the frontend needs a simple API for loading the logged-in player's RPG state
+- Concept focus: using verified auth identity in DB queries, ownership checks, and returning safe resource data
+- Practice goal: create a route such as `GET /me/character` or `POST /characters` that only works with a valid JWT
+- Done when: an authenticated request can create or fetch a character that belongs to the logged-in user, while unauthenticated requests still return `401`
 
 ## Open Questions
 
