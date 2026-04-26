@@ -1,19 +1,19 @@
 ---
-lastUpdated: 2026-04-24
-currentMilestone: "Milestone 1 - Auth"
-currentLesson: "Lesson 1.5 - JWT auth middleware basics"
-sessionState: "lesson_1_4_complete"
-overallProgress: "jwt_issuance_ready"
+lastUpdated: 2026-04-26
+currentMilestone: "Milestone 2 - Character"
+currentLesson: "Lesson 2.1 - Character model and ownership basics"
+sessionState: "lesson_1_5_complete"
+overallProgress: "auth_milestone_complete"
 ---
 
 # Learning Status
 
 ## Current Snapshot
 
-- Current milestone: `Milestone 1 - Auth`
-- Current lesson: `Lesson 1.5 - JWT auth middleware basics`
-- Current state: the login route still verifies credentials correctly, now returns a signed JWT on success, keeps `401` for invalid credentials, and still responds on `/health`
-- Resume point: read the JWT from an `Authorization` header, verify it with `JWT_SECRET`, and attach current-user identity to protected requests
+- Current milestone: `Milestone 2 - Character`
+- Current lesson: `Lesson 2.1 - Character model and ownership basics`
+- Current state: the auth milestone is complete; signup, login, JWT issuance, auth middleware, and the protected `/me` route have all been verified
+- Resume point: define the first `Character` model and connect it to `User` so each logged-in user can own persistent RPG character data
 
 ## Completed Lessons
 
@@ -30,6 +30,7 @@ overallProgress: "jwt_issuance_ready"
 - On `2026-04-23`, `Lesson 1.2` was completed by user hands-on practice through persisting signup data with Prisma and hashing the password before storage
 - On `2026-04-24`, `Lesson 1.3` was completed by user hands-on practice through verifying login credentials against stored password hashes
 - On `2026-04-24`, `Lesson 1.4` was completed by user hands-on practice through issuing the first JWT from a successful login
+- On `2026-04-26`, `Lesson 1.5` was completed by user hands-on practice and jointly verified through adding JWT auth middleware and a protected `/me` route
 
 ## Concepts Already Covered
 
@@ -69,6 +70,11 @@ overallProgress: "jwt_issuance_ready"
 - A JWT is a signed token, not an encrypted container, so payloads should avoid sensitive data
 - A successful login can return both safe user info and a signed JWT for later authenticated requests
 - Common JWT payload fields such as `sub`, `iat`, and `exp` are enough for the first authentication flow
+- Express middleware can sit before protected route logic and reject a request before the route handler runs
+- The `Authorization: Bearer ...` header is the simple first transport for sending a JWT back to the API
+- `jwt.verify(...)` both checks the signature and returns the trusted identity payload when the token is valid
+- `res.locals` can carry request-scoped server data, such as verified auth identity, from middleware to later route handlers
+- Strict TypeScript requires explicit types for standalone middleware parameters such as `Request`, `Response`, and `NextFunction`
 
 ## Key Decisions
 
@@ -93,14 +99,15 @@ overallProgress: "jwt_issuance_ready"
 - Use `PrismaPg` with `DATABASE_URL` in application runtime code for the current PostgreSQL connection path
 - Use JWTs as the first auth transport so protected-route logic can be taught with explicit request headers before cookie handling
 - Keep `JWT_SECRET` in `apps/server/.env` and sign the first login token with a one-hour expiry
+- Store verified JWT identity in `res.locals.auth` for the first protected-route implementation
 
 ## Next Lesson
 
-- What we will build: the first middleware that verifies a Bearer token
-- Why it matters: a token only becomes useful once protected routes can read it and trust the identity inside it
-- Concept focus: `Authorization: Bearer ...` parsing, JWT verification, and attaching auth data onto the request object
-- Practice goal: create a reusable middleware that rejects missing or invalid tokens before protected logic runs
-- Done when: a protected route can reject unauthenticated requests with `401` and accept a valid JWT by reading the identity from the verified token
+- What we will build: the first persistent RPG character model
+- Why it matters: authentication tells us who the player is, but the game needs character data to save progression for that player
+- Concept focus: one-to-one database relations, ownership, and querying records that belong to the current user
+- Practice goal: add a `Character` model related to `User`, then prepare the first migration for that relationship
+- Done when: Prisma validates the schema and the database has a character table connected to users
 
 ## Open Questions
 

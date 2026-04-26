@@ -1,5 +1,5 @@
 import "dotenv/config";
-import express from "express";
+import express, { type Request, type Response, type NextFunction } from "express";
 import jwt from "jsonwebtoken";
 import { randomBytes, scryptSync } from "node:crypto";
 import { PrismaClient } from "./generated/prisma/client";
@@ -31,12 +31,33 @@ function verifyPassword(password: string, storedPasswordHash: string) {
 }
 
 // ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+// middlewares
+
+function requireAuth(req: Request, res: Response, next: NextFunction) {
+    const authHeader = req.headers.authorization;
+
+    if (!authHeader || !authHeader.startsWith("Bearer ")) {
+        return res.status(401).json({ message: "인증 토큰 없음!" });
+    }
+
+    const token = authHeader.split(" ")[1];
+
+    try {
+        const decoded = jwt.verify(token, process.env.JWT_SECRET!);
+        res.locals.auth = decoded;
+        next();
+    } catch {
+        return res.status(401).json({ message: "유효하지 않음 토큰!" })
+    }
+}
+
+// ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 // server logics
 
 app.use(express.json());
 
-app.post("/auth/signup", async (_req, res) => {
-    const { email, password } = _req.body;
+app.post("/auth/signup", async (req, res) => {
+    const { email, password } = req.body;
 
     // 이메일, 비밀번호 존재 확인
     if (!email || !password) {
@@ -73,16 +94,16 @@ app.post("/auth/signup", async (_req, res) => {
     });
 })
 
-app.get("/", (_req, res) => {
+app.get("/", (req, res) => {
     res.json({ message: "서버 작동 중!" });
 })
 
-app.get("/health", (_req, res) => {
+app.get("/health", (req, res) => {
     res.json({ ok: true });
 })
 
-app.post("/auth/login", async (_req, res) => {
-    const { email, password } = _req.body;
+app.post("/auth/login", async (req, res) => {
+    const { email, password } = req.body;
 
     if (!email || !password) {
         return res.status(400).json({
@@ -115,6 +136,13 @@ app.post("/auth/login", async (_req, res) => {
             createdAt: user.createdAt,
         }
     })
+})
+
+app.get("/me", requireAuth, (req, res) => {
+    return res.status(200).json({
+        message: "인증 성공!",
+        auth: res.locals.auth,
+    });
 })
 
 app.listen(PORT, () => {

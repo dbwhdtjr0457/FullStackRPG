@@ -419,3 +419,33 @@ Use it to record each meaningful learning session in a compact format.
 ### Current Resume Point
 
 - next start from `Lesson 1.5 - JWT auth middleware basics`
+
+## 2026-04-26 - Session 017
+
+### Goal
+
+- complete `Lesson 1.5` through user hands-on practice and verification
+
+### What Changed
+
+- verified that the user added a reusable `requireAuth` middleware in `apps/server/src/index.ts`
+- verified that the user added the protected `GET /me` route
+- confirmed the strict TypeScript middleware typing issue was resolved by using `Request`, `Response`, and `NextFunction`
+- verified the step with `npm run build`
+- verified API behavior with `/health` returning `200`, `/me` returning `401` without a token, `/me` returning `401` for an invalid token, and `/me` returning `200` with a valid login JWT
+- updated `docs/learning-status.md` to move the project to `Milestone 2`
+
+### Step Type
+
+- user-implemented, jointly verified
+
+### What We Learned
+
+- JWT issuance and JWT verification are separate halves of the auth flow
+- middleware protects routes by checking a request before the route handler runs
+- `Authorization: Bearer ...` is the first simple way for a client to send a token back to the server
+- `res.locals` can carry verified request-specific data from middleware into protected handlers
+
+### Current Resume Point
+
+- next start from `Lesson 2.1 - Character model and ownership basics`
