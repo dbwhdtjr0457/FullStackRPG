@@ -1,0 +1,8 @@
+{
+  "name": "fullstack-rpg",
+  "private": true,
+  "scripts": {
+    "test:lessons": "NODE_PATH=apps/server/node_modules apps/server/node_modules/.bin/tsx tests/lesson-tests/run-all.ts",
+    "test:lesson": "NODE_PATH=apps/server/node_modules apps/server/node_modules/.bin/tsx tests/lesson-tests/run-one.ts"
+  }
+}

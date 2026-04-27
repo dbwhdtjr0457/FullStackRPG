@@ -2,8 +2,8 @@
 lastUpdated: 2026-04-27
 currentMilestone: "Milestone 2 - Character"
 currentLesson: "Lesson 2.4 - Web character screen setup"
-sessionState: "lesson_2_3_complete"
-overallProgress: "character_api_polished"
+sessionState: "lesson_2_4_test_ready"
+overallProgress: "lesson_2_4_red"
 ---
 
 # Learning Status
@@ -12,8 +12,8 @@ overallProgress: "character_api_polished"
 
 - Current milestone: `Milestone 2 - Character`
 - Current lesson: `Lesson 2.4 - Web character screen setup`
-- Current state: `Lesson 2.3` is complete; character routes now convert `res.locals.auth.sub` with `Number(...)`, reject missing or blank character names with `400`, and still create valid characters successfully
-- Resume point: begin the first frontend lesson by setting up a minimal web app path toward a character screen, with its own lesson test gate
+- Current state: lesson tests have been moved to root-level `tests/lesson-tests`; `Lesson 2.4` is still in progress and its test now fails because `apps/web/src/App.tsx` does not yet include the required `Character` placeholder
+- Resume point: finish the first minimal React + Vite web app baseline in `apps/web` by replacing the default Vite starter screen with a small `Character` placeholder
 
 ## Completed Lessons
 
@@ -128,24 +128,28 @@ overallProgress: "character_api_polished"
 - Treat the current lesson's test command as the gate for marking that lesson complete
 - Use `npm run test:lessons` to run all completed-lesson tests
 - Use `npm run test:lesson -- lesson-x-y` to run one completed-lesson test
+- Keep lesson tests in `tests/lesson-tests` at the repository root, not inside an app package
+- Mark in-progress red lesson tests as `pending` so `npm run test:lessons` continues to cover completed lessons only
 
 ## Test Files
 
-- `lesson-0-1-project-structure.test.ts`
-- `lesson-0-2-server-baseline.test.ts`
-- `lesson-0-3-express-server.test.ts`
-- `lesson-0-4-health-endpoint.test.ts`
-- `lesson-0-5-prisma-setup.test.ts`
-- `lesson-0-6-user-model.test.ts`
-- `lesson-0-7-user-migration.test.ts`
-- `lesson-1-1-signup-validation.test.ts`
-- `lesson-1-2-signup-persistence.test.ts`
-- `lesson-1-3-login-verification.test.ts`
-- `lesson-1-4-jwt-issuance.test.ts`
-- `lesson-1-5-auth-middleware.test.ts`
-- `lesson-2-1-character-model.test.ts`
-- `lesson-2-2-current-character-api.test.ts`
-- `lesson-2-3-character-api-validation.test.ts`
+- `tests/lesson-tests/lesson-0-1-project-structure.test.ts`
+- `tests/lesson-tests/lesson-0-2-server-baseline.test.ts`
+- `tests/lesson-tests/lesson-0-3-express-server.test.ts`
+- `tests/lesson-tests/lesson-0-4-health-endpoint.test.ts`
+- `tests/lesson-tests/lesson-0-5-prisma-setup.test.ts`
+- `tests/lesson-tests/lesson-0-6-user-model.test.ts`
+- `tests/lesson-tests/lesson-0-7-user-migration.test.ts`
+- `tests/lesson-tests/lesson-1-1-signup-validation.test.ts`
+- `tests/lesson-tests/lesson-1-2-signup-persistence.test.ts`
+- `tests/lesson-tests/lesson-1-3-login-verification.test.ts`
+- `tests/lesson-tests/lesson-1-4-jwt-issuance.test.ts`
+- `tests/lesson-tests/lesson-1-5-auth-middleware.test.ts`
+- `tests/lesson-tests/lesson-2-1-character-model.test.ts`
+- `tests/lesson-tests/lesson-2-2-current-character-api.test.ts`
+- `tests/lesson-tests/lesson-2-3-character-api-validation.test.ts`
+- `tests/lesson-tests/lesson-2-4-web-character-screen-setup.test.ts`
+- `lesson-2-4-web-character-screen-setup.test.ts`
 
 ## Next Lesson
 
@@ -153,8 +157,8 @@ overallProgress: "character_api_polished"
 - Why it matters: the backend character API becomes more useful once a browser page can call it and display the player's state
 - Concept focus: frontend/backend boundary, API base URL, and handling authenticated requests from the browser
 - Practice goal: create the smallest web app structure needed for a future character screen and define its lesson test gate first
-- Test gate: add and run a `Lesson 2.4` test, likely with a web build/start check or a focused file-structure check depending on the chosen frontend setup
-- Done when: the web app has a runnable baseline and the `Lesson 2.4` test passes
+- Test gate: run `npm run test:lesson -- lesson-2-4`
+- Done when: the web app has a React + Vite baseline, displays a `Character` placeholder, `apps/web npm run build` passes, and `npm run test:lesson -- lesson-2-4` passes from the repository root
 
 ## Open Questions
 

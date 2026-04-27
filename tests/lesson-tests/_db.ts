@@ -1,6 +1,6 @@
-import "dotenv/config";
-import { PrismaClient } from "../../src/generated/prisma/client";
+import { PrismaClient } from "../../apps/server/src/generated/prisma/client";
 import { PrismaPg } from "@prisma/adapter-pg";
+import "./_helpers";
 
 export function createPrismaClient() {
     return new PrismaClient({

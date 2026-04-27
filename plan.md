@@ -54,6 +54,7 @@ The test can start simple, but it should be runnable again later.
 
 Default expectations:
 
+- lesson tests live in `tests/lesson-tests` at the repository root
 - backend API lessons should add or update an integration test that calls the local server
 - schema and migration lessons should include Prisma validation, migration status, generation, or a focused DB check
 - pure helper/game-logic lessons should prefer unit-style tests for the function being introduced
@@ -75,6 +76,7 @@ Current commands:
 
 - `npm run test:lessons`: run every lesson test that has been defined so far
 - `npm run test:lesson -- lesson-1-5`: run one lesson test by id
+- in-progress red lesson tests can be marked `pending`; they still run by id, but `test:lessons` skips them until completion
 
 ---
 

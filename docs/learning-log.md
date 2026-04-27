@@ -672,3 +672,58 @@ Use it to record each meaningful learning session in a compact format.
 ### Current Resume Point
 
 - next start from `Lesson 2.4 - Web character screen setup`
+
+## 2026-04-27 - Session 026
+
+### Goal
+
+- start `Lesson 2.4` by adding the frontend lesson test gate before implementation
+
+### What Changed
+
+- added `apps/server/scripts/lesson-tests/lesson-2-4-web-character-screen-setup.test.ts`
+- registered `lesson-2-4` in the lesson test runner
+- added repo-level test helpers for checking frontend files and running commands outside `apps/server`
+- verified `npm run build` still passes
+- ran `npm run test:lesson -- lesson-2-4` and confirmed it fails before implementation because `apps/web/package.json` does not exist yet
+
+### Step Type
+
+- test-first lesson setup
+
+### What We Learned
+
+- the frontend baseline needs its own runnable test gate before UI work begins
+- the test defines the expected first web shape: React + Vite files, a `Character` placeholder, and a passing `npm run build` inside `apps/web`
+
+### Current Resume Point
+
+- user should create the minimal React + Vite baseline in `apps/web`, then run `npm run test:lesson -- lesson-2-4` from `apps/server`
+
+## 2026-04-27 - Session 027
+
+### Goal
+
+- move lesson tests out of `apps/server` and into the repository root
+
+### What Changed
+
+- moved lesson tests from `apps/server/scripts/lesson-tests` to `tests/lesson-tests`
+- added a root `package.json` with `npm run test:lessons` and `npm run test:lesson -- lesson-x-y`
+- removed lesson test scripts from `apps/server/package.json`
+- updated test helpers so repo paths and server paths are resolved from the repository root
+- marked the in-progress `lesson-2-4` test as pending so full-suite runs skip red lesson gates until completion
+- updated current progress docs so test commands are run from the repository root
+
+### Step Type
+
+- test infrastructure cleanup
+
+### What We Learned
+
+- once tests cover multiple app packages, they belong at the repository boundary rather than inside one app
+- app-specific packages should keep their own build/start scripts, while cross-app lesson tests should be run from the root
+
+### Current Resume Point
+
+- continue `Lesson 2.4`; update `apps/web/src/App.tsx` so it includes a `Character` placeholder, then run `npm run test:lesson -- lesson-2-4` from the repository root

@@ -2,10 +2,15 @@ import assert from "node:assert/strict";
 import { spawn, spawnSync, type ChildProcessWithoutNullStreams } from "node:child_process";
 import { existsSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
+import { config as loadEnv } from "dotenv";
 
-export const SERVER_ROOT = process.cwd();
-export const REPO_ROOT = path.resolve(SERVER_ROOT, "../..");
+export const REPO_ROOT = process.cwd();
+export const SERVER_ROOT = path.join(REPO_ROOT, "apps/server");
 export const API_BASE_URL = process.env.API_BASE_URL ?? "http://localhost:3001";
+
+loadEnv({
+    path: path.join(SERVER_ROOT, ".env"),
+});
 
 export type JsonObject = Record<string, unknown>;
 
@@ -13,6 +18,7 @@ export type LessonTest = {
     id: string;
     title: string;
     requiresServer?: boolean;
+    pending?: boolean;
     run: () => Promise<void> | void;
 };
 
@@ -61,11 +67,22 @@ export function assertRepoDirectory(relativePath: string) {
     pass(`${relativePath} directory exists`);
 }
 
+export function assertRepoFile(relativePath: string) {
+    const absolutePath = repoPath(relativePath);
+    assert.ok(existsSync(absolutePath), `Expected ${relativePath} to exist`);
+    assert.ok(statSync(absolutePath).isFile(), `Expected ${relativePath} to be a file`);
+    pass(`${relativePath} file exists`);
+}
+
 export function assertServerFile(relativePath: string) {
     const absolutePath = serverPath(relativePath);
     assert.ok(existsSync(absolutePath), `Expected ${relativePath} to exist`);
     assert.ok(statSync(absolutePath).isFile(), `Expected ${relativePath} to be a file`);
     pass(`${relativePath} file exists`);
+}
+
+export function readRepoFile(relativePath: string) {
+    return readFileSync(repoPath(relativePath), "utf8");
 }
 
 export function readServerFile(relativePath: string) {
@@ -89,6 +106,21 @@ export function readPackageJson() {
 export function runCommand(label: string, command: string, args: string[]) {
     const result = spawnSync(command, args, {
         cwd: SERVER_ROOT,
+        encoding: "utf8",
+        env: process.env,
+    });
+
+    assert.equal(
+        result.status,
+        0,
+        `${label} failed\nstdout:\n${result.stdout}\nstderr:\n${result.stderr}`,
+    );
+    pass(label);
+}
+
+export function runRepoCommand(label: string, cwdRelativePath: string, command: string, args: string[]) {
+    const result = spawnSync(command, args, {
+        cwd: repoPath(cwdRelativePath),
         encoding: "utf8",
         env: process.env,
     });

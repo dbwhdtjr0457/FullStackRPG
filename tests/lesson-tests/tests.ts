@@ -13,6 +13,7 @@ import lesson105 from "./lesson-1-5-auth-middleware.test";
 import lesson201 from "./lesson-2-1-character-model.test";
 import lesson202 from "./lesson-2-2-current-character-api.test";
 import lesson203 from "./lesson-2-3-character-api-validation.test";
+import lesson204 from "./lesson-2-4-web-character-screen-setup.test";
 
 export const lessonTests = [
     lesson001,
@@ -30,4 +31,5 @@ export const lessonTests = [
     lesson201,
     lesson202,
     lesson203,
+    lesson204,
 ];
