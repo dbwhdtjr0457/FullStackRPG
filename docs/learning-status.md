@@ -1,9 +1,9 @@
 ---
 lastUpdated: 2026-04-27
 currentMilestone: "Milestone 2 - Character"
-currentLesson: "Lesson 2.5 - Web auth API flow setup"
-sessionState: "lesson_2_5_test_gate_ready"
-overallProgress: "web_auth_gate_ready"
+currentLesson: "Lesson 2.6 - Web current character API flow"
+sessionState: "lesson_2_5_complete"
+overallProgress: "web_auth_flow_ready"
 ---
 
 # Learning Status
@@ -11,9 +11,9 @@ overallProgress: "web_auth_gate_ready"
 ## Current Snapshot
 
 - Current milestone: `Milestone 2 - Character`
-- Current lesson: `Lesson 2.5 - Web auth API flow setup`
-- Current state: `Lesson 2.5` has a pending test gate for the first browser-to-backend auth API flow
-- Resume point: create a small web auth API helper and connect it to an email/password form in `apps/web/src/App.tsx`
+- Current lesson: `Lesson 2.6 - Web current character API flow`
+- Current state: `Lesson 2.5` is complete; the web app has a small auth API helper, a signup/login panel, token storage, and server CORS support for browser API requests
+- Resume point: define the next frontend-to-backend test gate for using the stored token against `/me/character`
 
 ## Completed Lessons
 
@@ -39,6 +39,7 @@ overallProgress: "web_auth_gate_ready"
 - On `2026-04-27`, `Lesson 2.3` was completed by user hands-on practice through adding character API validation and passing `npm run test:lesson -- lesson-2-3`
 - On `2026-04-27`, `Lesson 2.4` was completed by user hands-on practice through creating a React + Vite web baseline and passing `npm run test:lesson -- lesson-2-4`
 - On `2026-04-27`, the pending `Lesson 2.5` test gate was added for the first web auth API flow
+- On `2026-04-27`, `Lesson 2.5` was completed by Codex implementation after the user clarified that routine frontend UI should not be treated as the learning exercise
 
 ## Concepts Already Covered
 
@@ -101,6 +102,9 @@ overallProgress: "web_auth_gate_ready"
 - Values from auth payloads should be converted to the type expected by Prisma queries before use
 - A Vite React app needs an entry HTML file, a React mount point, TypeScript config, and a build script before it can become the browser client
 - A frontend placeholder can be useful when it establishes the route or screen shape that later API work will fill in
+- Vite exposes browser-safe environment variables through `import.meta.env` when their names start with `VITE_`
+- Browser-to-backend requests need either same-origin proxying or CORS headers when the frontend and API run on different local ports
+- The first web auth flow can keep the JWT in browser state or local storage so later protected API calls can use it
 
 ## Key Decisions
 
@@ -134,6 +138,8 @@ overallProgress: "web_auth_gate_ready"
 - Use `npm run test:lesson -- lesson-x-y` to run one completed-lesson test
 - Keep lesson tests in `tests/lesson-tests` at the repository root, not inside an app package
 - Mark in-progress red lesson tests as `pending` so `npm run test:lessons` continues to cover completed lessons only
+- Routine frontend UI implementation is not the main learning focus; Codex may implement layout, styling, and form wiring directly when it supports a backend/API lesson
+- Frontend explanations should focus on backend-facing ideas such as API contracts, request/response shape, token handling, browser storage, and protected requests
 
 ## Test Files
 
@@ -153,16 +159,16 @@ overallProgress: "web_auth_gate_ready"
 - `tests/lesson-tests/lesson-2-2-current-character-api.test.ts`
 - `tests/lesson-tests/lesson-2-3-character-api-validation.test.ts`
 - `tests/lesson-tests/lesson-2-4-web-character-screen-setup.test.ts`
-- `tests/lesson-tests/lesson-2-5-web-auth-api-flow.test.ts` pending
+- `tests/lesson-tests/lesson-2-5-web-auth-api-flow.test.ts`
 
-## Current Lesson
+## Next Lesson
 
-- What we will build: the first browser-to-backend auth API flow
-- Why it matters: the character endpoint is protected, so the frontend needs a way to obtain and hold a JWT before it can load character data
-- Concept focus: API base URL, form submission, fetch requests, and keeping auth state in the browser
-- Practice goal: add `apps/web/src/api.ts` with `signup` and `login`, then update `apps/web/src/App.tsx` with an email/password form that stores the returned token
-- Test gate: `npm run test:lesson -- lesson-2-5`
-- Done when: the web app can build, the lesson test passes, and the next character screen step has a token available to use
+- What we will build: the first web call to the protected current-character API
+- Why it matters: the character screen now has a token, so it can start loading the logged-in user's RPG data
+- Concept focus: `Authorization: Bearer ...`, protected browser requests, and handling `404` as "no character yet"
+- Practice goal: add an API helper for `GET /me/character` and begin showing either the loaded character or a create-character state
+- Test gate: add and run `npm run test:lesson -- lesson-2-6`
+- Done when: the web app can build, the lesson test passes, and the character screen can use the stored token for a protected request
 
 ## Open Questions
 

@@ -45,6 +45,13 @@ Rules:
 - update this plan when the learning sequence changes
 - do not let Codex pre-implement lesson code unless explicitly requested
 
+Frontend UI handling:
+
+- routine frontend layout, styling, and form wiring are not the main learning focus for this project
+- Codex may implement those frontend UI details directly when they support the current backend/API lesson
+- frontend explanations should focus on the backend-facing parts: API contracts, request/response shape, auth token handling, browser storage, and error states
+- the user can still ask to implement or adjust frontend pieces manually whenever they want practice there
+
 ---
 
 ## Lesson Test Gate

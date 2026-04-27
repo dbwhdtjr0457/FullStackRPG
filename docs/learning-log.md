@@ -780,3 +780,33 @@ Use it to record each meaningful learning session in a compact format.
 ### Current Resume Point
 
 - user should create `apps/web/src/api.ts`, update `apps/web/src/App.tsx`, then run `npm run test:lesson -- lesson-2-5`
+
+## 2026-04-27 - Session 030
+
+### Goal
+
+- complete `Lesson 2.5` with Codex-led frontend UI implementation and update the future learning workflow
+
+### What Changed
+
+- kept the user's `apps/web/src/api.ts` direction and added typed auth response handling
+- updated `apps/web/src/App.tsx` with a signup/login panel that stores the login token in `localStorage`
+- replaced the Vite starter styling with a small RPG-themed auth/character shell
+- added lightweight CORS handling in `apps/server/src/index.ts` so browser requests from the Vite dev server can reach the Express API
+- marked `lesson-2-5` as no longer pending
+- updated `AGENT.md`, `plan.md`, and `docs/learning-status.md` so routine frontend UI work is Codex-led by default while backend/API concepts remain the learning focus
+- verified the step with `npm run test:lesson -- lesson-2-5`, `apps/server npm run build`, and `apps/web npm run build`
+
+### Step Type
+
+- Codex-implemented frontend UI, backend-facing concept explained
+
+### What We Learned
+
+- `VITE_` environment variables are the Vite-supported way to expose browser-safe config to frontend code
+- a browser app running on a different local port needs CORS permission from the API server
+- the frontend can save the login JWT in browser state or local storage so protected API calls can use it later
+
+### Current Resume Point
+
+- next start from `Lesson 2.6 - Web current character API flow`

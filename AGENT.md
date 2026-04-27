@@ -145,6 +145,14 @@ Guidelines:
 - implement code only when the user explicitly asks for a demo, asks for help after trying, or asks Codex to take over a specific step
 - prefer reviewing, hinting, and scaffolding over silently completing the exercise
 
+Frontend UI exception:
+
+- the developer is already comfortable with frontend UI implementation
+- do not make routine frontend layout, styling, and form wiring the main hands-on learning exercise
+- Codex may implement frontend UI details directly when they are needed to support a backend learning step
+- still explain the backend-facing parts of frontend work, such as API contracts, auth tokens, request headers, browser storage, and error states
+- keep frontend UI aligned with the product concept, small in scope, and covered by the relevant lesson test
+
 ---
 
 ## Session Continuity

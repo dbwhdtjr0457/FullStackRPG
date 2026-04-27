@@ -54,6 +54,18 @@ function requireAuth(req: Request, res: Response, next: NextFunction) {
 // ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 // server logics
 
+app.use((req, res, next) => {
+    res.setHeader("Access-Control-Allow-Origin", process.env.WEB_ORIGIN ?? "*");
+    res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
+    res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+
+    if (req.method === "OPTIONS") {
+        return res.sendStatus(204);
+    }
+
+    next();
+});
+
 app.use(express.json());
 
 app.post("/auth/signup", async (req, res) => {

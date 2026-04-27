@@ -10,7 +10,6 @@ import {
 export default defineLessonTest({
     id: "lesson-2-5",
     title: "Web auth API flow setup",
-    pending: true,
     run() {
         assertRepoFile("apps/web/src/api.ts");
         assertRepoFile("apps/web/src/App.tsx");
@@ -28,6 +27,11 @@ export default defineLessonTest({
         assertMatches(apiSource, /["']Content-Type["']\s*:\s*["']application\/json["']/, "Auth requests send JSON");
         assertIncludes(apiSource, "JSON.stringify", "Auth requests serialize JSON bodies");
         assertIncludes(apiSource, "response.ok", "API helper checks non-OK responses");
+
+        const serverSource = readRepoFile("apps/server/src/index.ts");
+
+        assertIncludes(serverSource, "Access-Control-Allow-Origin", "Server allows browser API requests");
+        assertIncludes(serverSource, "OPTIONS", "Server handles CORS preflight requests");
 
         const appSource = readRepoFile("apps/web/src/App.tsx");
 
