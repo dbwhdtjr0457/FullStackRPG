@@ -2,8 +2,8 @@
 lastUpdated: 2026-04-27
 currentMilestone: "Milestone 2 - Character"
 currentLesson: "Lesson 2.5 - Web auth API flow setup"
-sessionState: "lesson_2_4_complete"
-overallProgress: "web_baseline_ready"
+sessionState: "lesson_2_5_test_gate_ready"
+overallProgress: "web_auth_gate_ready"
 ---
 
 # Learning Status
@@ -12,8 +12,8 @@ overallProgress: "web_baseline_ready"
 
 - Current milestone: `Milestone 2 - Character`
 - Current lesson: `Lesson 2.5 - Web auth API flow setup`
-- Current state: `Lesson 2.4` is complete; `apps/web` now has a React + Vite baseline with a `Character` placeholder and a passing web build
-- Resume point: define the next frontend lesson test gate for calling the backend auth API from the browser
+- Current state: `Lesson 2.5` has a pending test gate for the first browser-to-backend auth API flow
+- Resume point: create a small web auth API helper and connect it to an email/password form in `apps/web/src/App.tsx`
 
 ## Completed Lessons
 
@@ -38,6 +38,7 @@ overallProgress: "web_baseline_ready"
 - On `2026-04-27`, test files were backfilled for `Lesson 0.1` through `Lesson 2.2`, with `npm run test:lessons` running the full set
 - On `2026-04-27`, `Lesson 2.3` was completed by user hands-on practice through adding character API validation and passing `npm run test:lesson -- lesson-2-3`
 - On `2026-04-27`, `Lesson 2.4` was completed by user hands-on practice through creating a React + Vite web baseline and passing `npm run test:lesson -- lesson-2-4`
+- On `2026-04-27`, the pending `Lesson 2.5` test gate was added for the first web auth API flow
 
 ## Concepts Already Covered
 
@@ -152,15 +153,15 @@ overallProgress: "web_baseline_ready"
 - `tests/lesson-tests/lesson-2-2-current-character-api.test.ts`
 - `tests/lesson-tests/lesson-2-3-character-api-validation.test.ts`
 - `tests/lesson-tests/lesson-2-4-web-character-screen-setup.test.ts`
-- `lesson-2-4-web-character-screen-setup.test.ts`
+- `tests/lesson-tests/lesson-2-5-web-auth-api-flow.test.ts` pending
 
-## Next Lesson
+## Current Lesson
 
 - What we will build: the first browser-to-backend auth API flow
 - Why it matters: the character endpoint is protected, so the frontend needs a way to obtain and hold a JWT before it can load character data
 - Concept focus: API base URL, form submission, fetch requests, and keeping auth state in the browser
-- Practice goal: add a small login/signup surface or API helper that can call the existing auth endpoints
-- Test gate: add and run a `Lesson 2.5` test before implementation
+- Practice goal: add `apps/web/src/api.ts` with `signup` and `login`, then update `apps/web/src/App.tsx` with an email/password form that stores the returned token
+- Test gate: `npm run test:lesson -- lesson-2-5`
 - Done when: the web app can build, the lesson test passes, and the next character screen step has a token available to use
 
 ## Open Questions

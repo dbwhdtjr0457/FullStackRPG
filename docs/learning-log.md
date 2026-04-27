@@ -754,3 +754,29 @@ Use it to record each meaningful learning session in a compact format.
 ### Current Resume Point
 
 - next start from `Lesson 2.5 - Web auth API flow setup`
+
+## 2026-04-27 - Session 029
+
+### Goal
+
+- start `Lesson 2.5` by adding the frontend auth API lesson test gate before implementation
+
+### What Changed
+
+- added `tests/lesson-tests/lesson-2-5-web-auth-api-flow.test.ts`
+- registered `lesson-2-5` in the lesson test runner
+- marked `lesson-2-5` as pending so `npm run test:lessons` continues to cover completed lessons only
+- defined the expected first web auth shape: an API helper with `signup` and `login`, an email/password form, token state, API error handling, and a passing web build
+
+### Step Type
+
+- test-first lesson setup
+
+### What We Learned
+
+- the frontend should centralize backend calls in a small API helper before the character screen starts depending on authenticated requests
+- the web app needs a JWT available in browser state before it can call protected character endpoints
+
+### Current Resume Point
+
+- user should create `apps/web/src/api.ts`, update `apps/web/src/App.tsx`, then run `npm run test:lesson -- lesson-2-5`
