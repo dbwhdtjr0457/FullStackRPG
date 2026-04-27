@@ -31,15 +31,14 @@ export async function runLessonTest(test: LessonTest) {
 }
 
 export async function runWithOptionalServer(tests: LessonTest[]) {
-    const needsServer = tests.some((test) => test.requiresServer);
-    const server = needsServer ? await ensureServerRunning() : null;
+    for (const test of tests) {
+        const server = test.requiresServer ? await ensureServerRunning() : null;
 
-    try {
-        for (const test of tests) {
+        try {
             await runLessonTest(test);
+        } finally {
+            await server?.close();
         }
-    } finally {
-        await server?.close();
     }
 }
 
@@ -175,9 +174,18 @@ async function ensureServerRunning(): Promise<StartedServer> {
 
     return {
         close: async () => {
-            if (!server.killed) {
-                server.kill("SIGINT");
+            if (server.exitCode !== null) {
+                return;
             }
+
+            await new Promise<void>((resolve) => {
+                const timeout = setTimeout(resolve, 2_000);
+                server.once("exit", () => {
+                    clearTimeout(timeout);
+                    resolve();
+                });
+                server.kill("SIGINT");
+            });
         },
     };
 }

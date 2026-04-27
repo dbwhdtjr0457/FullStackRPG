@@ -1,9 +1,9 @@
 ---
 lastUpdated: 2026-04-27
 currentMilestone: "Milestone 2 - Character"
-currentLesson: "Lesson 2.3 - Character API polish basics"
-sessionState: "lesson_2_2_complete"
-overallProgress: "lesson_tests_backfilled"
+currentLesson: "Lesson 2.4 - Web character screen setup"
+sessionState: "lesson_2_3_complete"
+overallProgress: "character_api_polished"
 ---
 
 # Learning Status
@@ -11,9 +11,9 @@ overallProgress: "lesson_tests_backfilled"
 ## Current Snapshot
 
 - Current milestone: `Milestone 2 - Character`
-- Current lesson: `Lesson 2.3 - Character API polish basics`
-- Current state: protected current-character endpoints have been added and verified; authenticated users can create and fetch their own character, unauthenticated requests are rejected, duplicate character creation returns `409`, and each completed lesson from `Lesson 0.1` through `Lesson 2.2` now has its own test file
-- Resume point: tighten the character API by validating `name` on creation and converting the JWT `sub` value to a number before using it in Prisma queries; add or update a lesson-specific test and run it with `npm run test:lesson -- lesson-2-3`
+- Current lesson: `Lesson 2.4 - Web character screen setup`
+- Current state: `Lesson 2.3` is complete; character routes now convert `res.locals.auth.sub` with `Number(...)`, reject missing or blank character names with `400`, and still create valid characters successfully
+- Resume point: begin the first frontend lesson by setting up a minimal web app path toward a character screen, with its own lesson test gate
 
 ## Completed Lessons
 
@@ -36,6 +36,7 @@ overallProgress: "lesson_tests_backfilled"
 - On `2026-04-27`, the current-character API checks were moved into the lesson test suite
 - On `2026-04-27`, the learning workflow was updated so every lesson-sized implementation step needs a reusable test or verification command that passes before the step is considered complete
 - On `2026-04-27`, test files were backfilled for `Lesson 0.1` through `Lesson 2.2`, with `npm run test:lessons` running the full set
+- On `2026-04-27`, `Lesson 2.3` was completed by user hands-on practice through adding character API validation and passing `npm run test:lesson -- lesson-2-3`
 
 ## Concepts Already Covered
 
@@ -94,6 +95,8 @@ overallProgress: "lesson_tests_backfilled"
 - Test data should be unique and cleaned up so repeated local checks do not pollute the database
 - Tests are part of the learning contract, not a disposable afterthought; each step should define what passing looks like before coding starts
 - A test suite can keep one file per lesson while sharing small helper functions for common HTTP, DB cleanup, and assertion behavior
+- Request validation rejects incomplete or meaningless input before it reaches the database
+- Values from auth payloads should be converted to the type expected by Prisma queries before use
 
 ## Key Decisions
 
@@ -142,15 +145,16 @@ overallProgress: "lesson_tests_backfilled"
 - `lesson-1-5-auth-middleware.test.ts`
 - `lesson-2-1-character-model.test.ts`
 - `lesson-2-2-current-character-api.test.ts`
+- `lesson-2-3-character-api-validation.test.ts`
 
 ## Next Lesson
 
-- What we will build: small polish for the current character API before connecting it to a UI
-- Why it matters: API routes should fail predictably when clients send incomplete input or when token payload values need conversion
-- Concept focus: request validation, converting trusted identity payloads into DB-ready values, and keeping error responses intentional
-- Practice goal: update `/me/character` routes so `res.locals.auth.sub` is converted with `Number(...)` and `POST /me/character` returns `400` when `name` is missing or blank
-- Test gate: add or update a `Lesson 2.3` test and run `npm run test:lesson -- lesson-2-3`; optionally run `npm run test:lessons` before committing
-- Done when: build passes, valid create/fetch still work, duplicate create still returns `409`, missing character name returns `400`, and the `Lesson 2.3` test passes
+- What we will build: the first minimal frontend setup for showing character data
+- Why it matters: the backend character API becomes more useful once a browser page can call it and display the player's state
+- Concept focus: frontend/backend boundary, API base URL, and handling authenticated requests from the browser
+- Practice goal: create the smallest web app structure needed for a future character screen and define its lesson test gate first
+- Test gate: add and run a `Lesson 2.4` test, likely with a web build/start check or a focused file-structure check depending on the chosen frontend setup
+- Done when: the web app has a runnable baseline and the `Lesson 2.4` test passes
 
 ## Open Questions
 

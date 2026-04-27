@@ -12,6 +12,7 @@ import lesson104 from "./lesson-1-4-jwt-issuance.test";
 import lesson105 from "./lesson-1-5-auth-middleware.test";
 import lesson201 from "./lesson-2-1-character-model.test";
 import lesson202 from "./lesson-2-2-current-character-api.test";
+import lesson203 from "./lesson-2-3-character-api-validation.test";
 
 export const lessonTests = [
     lesson001,
@@ -28,4 +29,5 @@ export const lessonTests = [
     lesson105,
     lesson201,
     lesson202,
+    lesson203,
 ];

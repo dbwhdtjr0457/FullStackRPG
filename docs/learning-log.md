@@ -617,3 +617,58 @@ Use it to record each meaningful learning session in a compact format.
 ### Current Resume Point
 
 - next start from `Lesson 2.3 - Character API polish basics`; add or update a `Lesson 2.3` test and run it with `npm run test:lesson -- lesson-2-3`
+
+## 2026-04-27 - Session 024
+
+### Goal
+
+- start `Lesson 2.3` by adding the lesson test gate before implementation
+
+### What Changed
+
+- added `apps/server/scripts/lesson-tests/lesson-2-3-character-api-validation.test.ts`
+- registered `lesson-2-3` in the lesson test runner
+- verified `npm run build` still passes
+- ran `npm run test:lesson -- lesson-2-3` and confirmed it fails before implementation, starting the lesson in the red state
+
+### Step Type
+
+- test-first lesson setup
+
+### What We Learned
+
+- the lesson test now defines the next behavior: convert JWT `sub` with `Number(...)`, reject missing names with `400`, reject blank names with `400`, and keep valid character creation working
+
+### Current Resume Point
+
+- user should update `apps/server/src/index.ts` for `Lesson 2.3`, then run `npm run test:lesson -- lesson-2-3`
+
+## 2026-04-27 - Session 025
+
+### Goal
+
+- complete `Lesson 2.3` through user hands-on practice and verification
+
+### What Changed
+
+- verified that `/me/character` routes now convert `res.locals.auth.sub` with `Number(...)`
+- verified that `POST /me/character` returns `400` when `name` is missing
+- verified that `POST /me/character` returns `400` when `name` is blank
+- verified that valid character creation still works
+- hardened the lesson test runner so each server-based lesson gets a fresh server lifecycle
+- verified the step with `npm run build`, `npm run test:lesson -- lesson-2-3`, and `npm run test:lessons`
+- updated `docs/learning-status.md` to move the project to `Lesson 2.4`
+
+### Step Type
+
+- user-implemented, Codex-verified
+
+### What We Learned
+
+- request validation protects the database from incomplete or meaningless values
+- values from JWT payloads should be converted into the type expected by DB queries
+- lesson tests are easier to trust when the test runner controls server startup and shutdown predictably
+
+### Current Resume Point
+
+- next start from `Lesson 2.4 - Web character screen setup`

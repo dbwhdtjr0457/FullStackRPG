@@ -146,7 +146,7 @@ app.get("/me", requireAuth, (req, res) => {
 })
 
 app.get("/me/character", requireAuth, async (req, res) => {
-    const userId = res.locals.auth.sub;
+    const userId = Number(res.locals.auth.sub);
 
     const character = await prisma.character.findUnique({
         where: { userId }
@@ -160,8 +160,14 @@ app.get("/me/character", requireAuth, async (req, res) => {
 })
 
 app.post("/me/character", requireAuth, async (req, res) => {
-    const userId = res.locals.auth.sub;
+    const userId = Number(res.locals.auth.sub);
     const { name } = req.body;
+
+    if (typeof name !== "string" || name.trim() === "") {
+        return res.status(400).json({
+            message: "name이 유효하지 않네요!"
+        })
+    }
 
     const character = await prisma.character.findUnique({
         where: { userId }
@@ -175,7 +181,7 @@ app.post("/me/character", requireAuth, async (req, res) => {
 
     const newCharacter = await prisma.character.create({
         data: {
-            name: name,
+            name: name.trim(),
             user: {
                 connect: {
                     id: userId
