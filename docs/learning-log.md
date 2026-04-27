@@ -511,3 +511,30 @@ Use it to record each meaningful learning session in a compact format.
 ### Current Resume Point
 
 - next start from `Lesson 2.3 - Character API polish basics`
+
+## 2026-04-27 - Session 020
+
+### Goal
+
+- add a reusable local test script for the current character API
+
+### What Changed
+
+- added `apps/server/scripts/test-character-api.ts`
+- added `npm run test:character` to `apps/server/package.json`
+- the script checks health, auth rejection, signup, login, character creation, character lookup, duplicate character rejection, and test data cleanup
+- updated `docs/learning-status.md`
+
+### Step Type
+
+- Codex-demonstrated utility code
+
+### What We Learned
+
+- an integration test can exercise the same API flow a frontend will use
+- generated test emails help avoid conflicts across repeated runs
+- cleanup is part of a useful local test because the database is persistent
+
+### Current Resume Point
+
+- next start from `Lesson 2.3 - Character API polish basics`

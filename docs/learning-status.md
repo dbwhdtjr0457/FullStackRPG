@@ -12,7 +12,7 @@ overallProgress: "character_api_verified"
 
 - Current milestone: `Milestone 2 - Character`
 - Current lesson: `Lesson 2.3 - Character API polish basics`
-- Current state: protected current-character endpoints have been added and verified; authenticated users can create and fetch their own character, unauthenticated requests are rejected, and duplicate character creation returns `409`
+- Current state: protected current-character endpoints have been added and verified; authenticated users can create and fetch their own character, unauthenticated requests are rejected, duplicate character creation returns `409`, and a local character API test script is available
 - Resume point: tighten the character API by validating `name` on creation and converting the JWT `sub` value to a number before using it in Prisma queries
 
 ## Completed Lessons
@@ -33,6 +33,7 @@ overallProgress: "character_api_verified"
 - On `2026-04-26`, `Lesson 1.5` was completed by user hands-on practice and jointly verified through adding JWT auth middleware and a protected `/me` route
 - On `2026-04-26`, `Lesson 2.1` was completed by user hands-on practice through adding and migrating the first `Character` model
 - On `2026-04-27`, `Lesson 2.2` was completed by user hands-on practice and Codex verification through adding protected `GET /me/character` and `POST /me/character` routes
+- On `2026-04-27`, a reusable `npm run test:character` script was added so the user can rerun the character API checks locally
 
 ## Concepts Already Covered
 
@@ -87,6 +88,8 @@ overallProgress: "character_api_verified"
 - Prisma `connect` links a new record to an already-existing related record through the relation field
 - `404 Not Found` is a reasonable first response when the authenticated user does not have a character yet
 - `409 Conflict` is a reasonable first response when the authenticated user tries to create a second character
+- A small integration test script can verify a backend flow by making real HTTP requests against the local server
+- Test data should be unique and cleaned up so repeated local checks do not pollute the database
 
 ## Key Decisions
 
@@ -115,6 +118,7 @@ overallProgress: "character_api_verified"
 - Model the first RPG character as a one-to-one optional `User.character` relation
 - Store character progression fields directly on `Character` for the first simple MVP slice
 - Use `/me/character` as the first current-user character resource endpoint
+- Use `npm run test:character` as the first reusable local test command for the character API
 
 ## Next Lesson
 
