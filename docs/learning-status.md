@@ -1,9 +1,9 @@
 ---
 lastUpdated: 2026-04-27
 currentMilestone: "Milestone 2 - Character"
-currentLesson: "Lesson 2.4 - Web character screen setup"
-sessionState: "lesson_2_4_test_ready"
-overallProgress: "lesson_2_4_red"
+currentLesson: "Lesson 2.5 - Web auth API flow setup"
+sessionState: "lesson_2_4_complete"
+overallProgress: "web_baseline_ready"
 ---
 
 # Learning Status
@@ -11,9 +11,9 @@ overallProgress: "lesson_2_4_red"
 ## Current Snapshot
 
 - Current milestone: `Milestone 2 - Character`
-- Current lesson: `Lesson 2.4 - Web character screen setup`
-- Current state: lesson tests have been moved to root-level `tests/lesson-tests`; `Lesson 2.4` is still in progress and its test now fails because `apps/web/src/App.tsx` does not yet include the required `Character` placeholder
-- Resume point: finish the first minimal React + Vite web app baseline in `apps/web` by replacing the default Vite starter screen with a small `Character` placeholder
+- Current lesson: `Lesson 2.5 - Web auth API flow setup`
+- Current state: `Lesson 2.4` is complete; `apps/web` now has a React + Vite baseline with a `Character` placeholder and a passing web build
+- Resume point: define the next frontend lesson test gate for calling the backend auth API from the browser
 
 ## Completed Lessons
 
@@ -37,6 +37,7 @@ overallProgress: "lesson_2_4_red"
 - On `2026-04-27`, the learning workflow was updated so every lesson-sized implementation step needs a reusable test or verification command that passes before the step is considered complete
 - On `2026-04-27`, test files were backfilled for `Lesson 0.1` through `Lesson 2.2`, with `npm run test:lessons` running the full set
 - On `2026-04-27`, `Lesson 2.3` was completed by user hands-on practice through adding character API validation and passing `npm run test:lesson -- lesson-2-3`
+- On `2026-04-27`, `Lesson 2.4` was completed by user hands-on practice through creating a React + Vite web baseline and passing `npm run test:lesson -- lesson-2-4`
 
 ## Concepts Already Covered
 
@@ -97,6 +98,8 @@ overallProgress: "lesson_2_4_red"
 - A test suite can keep one file per lesson while sharing small helper functions for common HTTP, DB cleanup, and assertion behavior
 - Request validation rejects incomplete or meaningless input before it reaches the database
 - Values from auth payloads should be converted to the type expected by Prisma queries before use
+- A Vite React app needs an entry HTML file, a React mount point, TypeScript config, and a build script before it can become the browser client
+- A frontend placeholder can be useful when it establishes the route or screen shape that later API work will fill in
 
 ## Key Decisions
 
@@ -153,12 +156,12 @@ overallProgress: "lesson_2_4_red"
 
 ## Next Lesson
 
-- What we will build: the first minimal frontend setup for showing character data
-- Why it matters: the backend character API becomes more useful once a browser page can call it and display the player's state
-- Concept focus: frontend/backend boundary, API base URL, and handling authenticated requests from the browser
-- Practice goal: create the smallest web app structure needed for a future character screen and define its lesson test gate first
-- Test gate: run `npm run test:lesson -- lesson-2-4`
-- Done when: the web app has a React + Vite baseline, displays a `Character` placeholder, `apps/web npm run build` passes, and `npm run test:lesson -- lesson-2-4` passes from the repository root
+- What we will build: the first browser-to-backend auth API flow
+- Why it matters: the character endpoint is protected, so the frontend needs a way to obtain and hold a JWT before it can load character data
+- Concept focus: API base URL, form submission, fetch requests, and keeping auth state in the browser
+- Practice goal: add a small login/signup surface or API helper that can call the existing auth endpoints
+- Test gate: add and run a `Lesson 2.5` test before implementation
+- Done when: the web app can build, the lesson test passes, and the next character screen step has a token available to use
 
 ## Open Questions
 

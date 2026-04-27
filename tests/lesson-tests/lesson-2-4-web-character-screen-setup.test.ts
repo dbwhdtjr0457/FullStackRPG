@@ -10,7 +10,6 @@ import {
 export default defineLessonTest({
     id: "lesson-2-4",
     title: "Web character screen setup",
-    pending: true,
     run() {
         assertRepoFile("apps/web/package.json");
         assertRepoFile("apps/web/index.html");

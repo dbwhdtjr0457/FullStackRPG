@@ -727,3 +727,30 @@ Use it to record each meaningful learning session in a compact format.
 ### Current Resume Point
 
 - continue `Lesson 2.4`; update `apps/web/src/App.tsx` so it includes a `Character` placeholder, then run `npm run test:lesson -- lesson-2-4` from the repository root
+
+## 2026-04-27 - Session 028
+
+### Goal
+
+- complete `Lesson 2.4` through user hands-on practice and verification
+
+### What Changed
+
+- verified that the user created a React + Vite baseline in `apps/web`
+- verified that `apps/web/src/App.tsx` now includes a `Character` placeholder
+- marked `lesson-2-4` as no longer pending
+- verified the step with `npm run test:lesson -- lesson-2-4`
+- updated `docs/learning-status.md` to move the project to `Lesson 2.5`
+
+### Step Type
+
+- user-implemented, Codex-verified
+
+### What We Learned
+
+- frontend baseline setup gives the backend API a browser client to connect to
+- a small placeholder screen can be enough to establish the next vertical slice without overbuilding UI too early
+
+### Current Resume Point
+
+- next start from `Lesson 2.5 - Web auth API flow setup`
