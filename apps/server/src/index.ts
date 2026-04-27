@@ -145,6 +145,51 @@ app.get("/me", requireAuth, (req, res) => {
     });
 })
 
+app.get("/me/character", requireAuth, async (req, res) => {
+    const userId = res.locals.auth.sub;
+
+    const character = await prisma.character.findUnique({
+        where: { userId }
+    })
+
+    if (!character) {
+        return res.status(404).json({ message: "캐릭터가 없어요!" });
+    }
+
+    return res.json(character)
+})
+
+app.post("/me/character", requireAuth, async (req, res) => {
+    const userId = res.locals.auth.sub;
+    const { name } = req.body;
+
+    const character = await prisma.character.findUnique({
+        where: { userId }
+    })
+
+    if (character) {
+        return res.status(409).json({
+            message: "이미 캐릭터가 있네요~"
+        });
+    }
+
+    const newCharacter = await prisma.character.create({
+        data: {
+            name: name,
+            user: {
+                connect: {
+                    id: userId
+                }
+            }
+        },
+    });
+
+    return res.json({
+        message: "캐릭터 생성 완료~",
+        newCharacter
+    })
+})
+
 app.listen(PORT, () => {
     console.log(`서버가 http://localhost:${PORT}에서 듣는 중`);
 })

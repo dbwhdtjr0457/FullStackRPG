@@ -479,3 +479,35 @@ Use it to record each meaningful learning session in a compact format.
 ### Current Resume Point
 
 - next start from `Lesson 2.2 - Current character API basics`
+
+## 2026-04-27 - Session 019
+
+### Goal
+
+- verify `Lesson 2.2` after the user added current-character API routes
+
+### What Changed
+
+- verified that the user added protected `GET /me/character` and `POST /me/character` routes in `apps/server/src/index.ts`
+- verified the step with `npm run build`
+- started the server and verified API behavior with a fresh signup/login flow
+- confirmed `/me/character` returns `401` without a token and with an invalid token
+- confirmed authenticated character lookup returns `404` before creation
+- confirmed authenticated character creation succeeds and persists a character connected to the current user
+- confirmed authenticated lookup returns the created character after creation
+- confirmed duplicate character creation returns `409`
+- updated `docs/learning-status.md` to move the project to `Lesson 2.3`
+
+### Step Type
+
+- user-implemented, Codex-verified
+
+### What We Learned
+
+- current-user routes should derive ownership from the verified auth payload, not from client-submitted user ids
+- `Character.userId` is the lookup field for the logged-in user's character
+- Prisma `connect` can attach a new character to the already-existing user that owns it
+
+### Current Resume Point
+
+- next start from `Lesson 2.3 - Character API polish basics`

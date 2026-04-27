@@ -1,9 +1,9 @@
 ---
-lastUpdated: 2026-04-26
+lastUpdated: 2026-04-27
 currentMilestone: "Milestone 2 - Character"
-currentLesson: "Lesson 2.2 - Current character API basics"
-sessionState: "lesson_2_1_complete"
-overallProgress: "character_schema_ready"
+currentLesson: "Lesson 2.3 - Character API polish basics"
+sessionState: "lesson_2_2_complete"
+overallProgress: "character_api_verified"
 ---
 
 # Learning Status
@@ -11,9 +11,9 @@ overallProgress: "character_schema_ready"
 ## Current Snapshot
 
 - Current milestone: `Milestone 2 - Character`
-- Current lesson: `Lesson 2.2 - Current character API basics`
-- Current state: the `Character` model has been added, migrated, generated, and built successfully; each user can own at most one character through `Character.userId @unique`
-- Resume point: add the first protected character endpoint that uses the verified JWT identity to create or read the current user's character
+- Current lesson: `Lesson 2.3 - Character API polish basics`
+- Current state: protected current-character endpoints have been added and verified; authenticated users can create and fetch their own character, unauthenticated requests are rejected, and duplicate character creation returns `409`
+- Resume point: tighten the character API by validating `name` on creation and converting the JWT `sub` value to a number before using it in Prisma queries
 
 ## Completed Lessons
 
@@ -32,6 +32,7 @@ overallProgress: "character_schema_ready"
 - On `2026-04-24`, `Lesson 1.4` was completed by user hands-on practice through issuing the first JWT from a successful login
 - On `2026-04-26`, `Lesson 1.5` was completed by user hands-on practice and jointly verified through adding JWT auth middleware and a protected `/me` route
 - On `2026-04-26`, `Lesson 2.1` was completed by user hands-on practice through adding and migrating the first `Character` model
+- On `2026-04-27`, `Lesson 2.2` was completed by user hands-on practice and Codex verification through adding protected `GET /me/character` and `POST /me/character` routes
 
 ## Concepts Already Covered
 
@@ -81,6 +82,11 @@ overallProgress: "character_schema_ready"
 - `Character.userId @unique` means a single user cannot have multiple character rows
 - Foreign keys let the database enforce ownership links instead of leaving that rule only in application code
 - `@updatedAt` lets Prisma refresh a timestamp automatically whenever the row changes
+- A protected resource route can use the verified JWT identity to decide which database row belongs to the current user
+- `Character.userId` should be queried when looking up the current user's character, because `Character.id` and `User.id` are separate primary keys
+- Prisma `connect` links a new record to an already-existing related record through the relation field
+- `404 Not Found` is a reasonable first response when the authenticated user does not have a character yet
+- `409 Conflict` is a reasonable first response when the authenticated user tries to create a second character
 
 ## Key Decisions
 
@@ -108,14 +114,15 @@ overallProgress: "character_schema_ready"
 - Store verified JWT identity in `res.locals.auth` for the first protected-route implementation
 - Model the first RPG character as a one-to-one optional `User.character` relation
 - Store character progression fields directly on `Character` for the first simple MVP slice
+- Use `/me/character` as the first current-user character resource endpoint
 
 ## Next Lesson
 
-- What we will build: a protected endpoint for the current user's character
-- Why it matters: the frontend needs a simple API for loading the logged-in player's RPG state
-- Concept focus: using verified auth identity in DB queries, ownership checks, and returning safe resource data
-- Practice goal: create a route such as `GET /me/character` or `POST /characters` that only works with a valid JWT
-- Done when: an authenticated request can create or fetch a character that belongs to the logged-in user, while unauthenticated requests still return `401`
+- What we will build: small polish for the current character API before connecting it to a UI
+- Why it matters: API routes should fail predictably when clients send incomplete input or when token payload values need conversion
+- Concept focus: request validation, converting trusted identity payloads into DB-ready values, and keeping error responses intentional
+- Practice goal: update `/me/character` routes so `res.locals.auth.sub` is converted with `Number(...)` and `POST /me/character` returns `400` when `name` is missing or blank
+- Done when: build passes, valid create/fetch still work, duplicate create still returns `409`, and missing character name returns `400`
 
 ## Open Questions
 
