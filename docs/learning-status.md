@@ -1,9 +1,9 @@
 ---
 lastUpdated: 2026-04-27
 currentMilestone: "Milestone 2 - Character"
-currentLesson: "Lesson 2.7 - Web character creation flow"
-sessionState: "lesson_2_7_test_gate_ready"
-overallProgress: "web_character_creation_gate_ready"
+currentLesson: "Lesson 2.8 - Character screen polish and auth state"
+sessionState: "lesson_2_7_complete"
+overallProgress: "web_character_creation_ready"
 ---
 
 # Learning Status
@@ -11,9 +11,9 @@ overallProgress: "web_character_creation_gate_ready"
 ## Current Snapshot
 
 - Current milestone: `Milestone 2 - Character`
-- Current lesson: `Lesson 2.7 - Web character creation flow`
-- Current state: `Lesson 2.7` has a pending test gate for creating a character from the browser
-- Resume point: add a `createCharacter(token, name)` API helper, then connect the missing-character UI state to it
+- Current lesson: `Lesson 2.8 - Character screen polish and auth state`
+- Current state: `Lesson 2.7` is complete; the web app can create a character with a protected `POST /me/character` request and update the screen state after creation
+- Resume point: decide the next small character-screen refinement before moving into battle or progression logic
 
 ## Completed Lessons
 
@@ -43,6 +43,7 @@ overallProgress: "web_character_creation_gate_ready"
 - On `2026-04-27`, the pending `Lesson 2.6` test gate was added for calling the protected current-character API from the browser
 - On `2026-04-27`, `Lesson 2.6` was completed through user implementation of the current-character API helper and Codex implementation of the UI connection
 - On `2026-04-27`, the pending `Lesson 2.7` test gate was added for creating a character from the browser
+- On `2026-04-27`, `Lesson 2.7` was completed through user implementation of the character creation API helper and Codex implementation of the UI connection
 
 ## Concepts Already Covered
 
@@ -110,6 +111,8 @@ overallProgress: "web_character_creation_gate_ready"
 - The first web auth flow can keep the JWT in browser state or local storage so later protected API calls can use it
 - A frontend protected request sends the JWT with `Authorization: Bearer <token>`
 - `404` from the current-character endpoint can be treated as a normal "no character yet" UI state
+- Protected mutations need both the auth header and a JSON body that matches the backend route contract
+- After a successful mutation, frontend state should be updated from the server response so the UI reflects persisted data
 
 ## Key Decisions
 
@@ -166,16 +169,16 @@ overallProgress: "web_character_creation_gate_ready"
 - `tests/lesson-tests/lesson-2-4-web-character-screen-setup.test.ts`
 - `tests/lesson-tests/lesson-2-5-web-auth-api-flow.test.ts`
 - `tests/lesson-tests/lesson-2-6-web-current-character-api-flow.test.ts`
-- `tests/lesson-tests/lesson-2-7-web-character-creation-flow.test.ts` pending
+- `tests/lesson-tests/lesson-2-7-web-character-creation-flow.test.ts`
 
-## Current Lesson
+## Next Lesson
 
-- What we will build: the first browser flow for creating a character
-- Why it matters: a new logged-in user needs a way to turn the "no character yet" state into real saved RPG progress
-- Concept focus: protected `POST` requests, request body validation, and refreshing screen state after a mutation
-- Practice goal: add a `createCharacter(token, name)` API helper and connect it to the missing-character UI state
-- Test gate: `npm run test:lesson -- lesson-2-7`
-- Done when: the web app can build, the lesson test passes, and a newly created character appears on the character screen
+- What we will build: a cleaner logged-in character screen and auth/session behavior
+- Why it matters: before adding battle logic, the player should clearly see whether they are logged in, whether they have a character, and what their current saved character stats are
+- Concept focus: frontend state boundaries, API helper return shapes, and keeping UI state aligned with server state
+- Practice goal: decide whether to normalize API helper return types or split the app into small components before the battle milestone
+- Test gate: add and run `npm run test:lesson -- lesson-2-8`
+- Done when: the character screen is easier to maintain and all lesson tests still pass
 
 ## Open Questions
 

@@ -1,12 +1,42 @@
 import { useEffect, useState, type FormEvent } from 'react'
-import { getCurrentCharacter, login, signup, type Character } from './api'
+import { createCharacter, getCurrentCharacter, login, signup, type Character } from './api'
 import './App.css'
 
 const TOKEN_STORAGE_KEY = 'fullstack-rpg-token'
 
+function isCharacter(value: unknown): value is Character {
+  return (
+    !!value &&
+    typeof value === 'object' &&
+    'id' in value &&
+    'name' in value &&
+    'level' in value &&
+    typeof value.id === 'number' &&
+    typeof value.name === 'string' &&
+    typeof value.level === 'number'
+  )
+}
+
+function readCreatedCharacter(response: unknown) {
+  if (isCharacter(response)) {
+    return response
+  }
+
+  if (response && typeof response === 'object' && 'newCharacter' in response) {
+    const created = response.newCharacter
+
+    if (isCharacter(created)) {
+      return created
+    }
+  }
+
+  throw new Error('생성된 캐릭터 응답이 올바르지 않습니다.')
+}
+
 function App() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [characterName, setCharacterName] = useState('')
   const [token, setToken] = useState(() => localStorage.getItem(TOKEN_STORAGE_KEY) ?? '')
   const [character, setCharacter] = useState<Character | null>(null)
   const [characterStatus, setCharacterStatus] = useState('로그인하면 캐릭터 정보를 불러옵니다.')
@@ -97,10 +127,43 @@ function App() {
     void handleAuth('login')
   }
 
+  async function handleCreateCharacter(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+
+    const name = characterName.trim()
+
+    if (!token) {
+      setCharacterStatus('로그인 후 캐릭터를 만들 수 있습니다.')
+      return
+    }
+
+    if (!name) {
+      setCharacterStatus('캐릭터 이름을 입력하세요.')
+      return
+    }
+
+    setIsCharacterLoading(true)
+    setCharacterStatus('캐릭터 생성 중...')
+
+    try {
+      const response = await createCharacter(token, name)
+      const created = readCreatedCharacter(response)
+
+      setCharacter(created)
+      setCharacterName('')
+      setCharacterStatus(`${created.name} 캐릭터 생성 완료`)
+    } catch (error) {
+      setCharacterStatus(error instanceof Error ? error.message : '캐릭터를 생성하지 못했습니다.')
+    } finally {
+      setIsCharacterLoading(false)
+    }
+  }
+
   function handleLogout() {
     localStorage.removeItem(TOKEN_STORAGE_KEY)
     setToken('')
     setCharacter(null)
+    setCharacterName('')
     setStatus('로그아웃 완료')
   }
 
@@ -139,6 +202,23 @@ function App() {
                   <dd>{character.gold}</dd>
                 </div>
               </dl>
+            )}
+            {hasToken && !character && (
+              <form className="character-create-form" onSubmit={handleCreateCharacter}>
+                <label>
+                  <span>캐릭터 이름</span>
+                  <input
+                    type="text"
+                    value={characterName}
+                    onChange={(event) => setCharacterName(event.target.value)}
+                    placeholder="예: 루나"
+                    autoComplete="off"
+                  />
+                </label>
+                <button type="submit" disabled={isCharacterLoading}>
+                  캐릭터 만들기
+                </button>
+              </form>
             )}
           </div>
         </div>

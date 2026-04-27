@@ -93,3 +93,22 @@ export async function getCurrentCharacter(token: string) {
 
     return body as Character;
 }
+
+export async function createCharacter(token: string, name: string) {
+    const response = await fetch(`${API_BASE_URL}/me/character`, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ name })
+    })
+
+    const body = await response.json().catch(() => null) as unknown;
+
+    if (!response.ok) {
+        throw new Error(getErrorMessage(body));
+    }
+
+    return body;
+}

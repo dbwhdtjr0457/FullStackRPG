@@ -10,7 +10,6 @@ import {
 export default defineLessonTest({
     id: "lesson-2-7",
     title: "Web character creation flow",
-    pending: true,
     run() {
         assertRepoFile("apps/web/src/api.ts");
         assertRepoFile("apps/web/src/App.tsx");

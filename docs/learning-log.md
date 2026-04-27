@@ -889,3 +889,30 @@ Use it to record each meaningful learning session in a compact format.
 ### Current Resume Point
 
 - user should update `apps/web/src/api.ts` with `createCharacter(token, name)`; Codex can handle the UI connection after the API helper is ready
+
+## 2026-04-27 - Session 034
+
+### Goal
+
+- complete `Lesson 2.7` by verifying the user's character creation API helper and connecting the missing-character UI state
+
+### What Changed
+
+- verified the user's `createCharacter(token, name)` helper in `apps/web/src/api.ts`
+- connected `apps/web/src/App.tsx` to show a character name input when the user is logged in but has no character
+- after creation, the UI stores the created character in state and clears the name input
+- marked `lesson-2-7` as no longer pending
+- verified the step with `npm run test:lesson -- lesson-2-7` and `apps/web npm run build`
+
+### Step Type
+
+- user-implemented API helper, Codex-implemented frontend UI connection
+
+### What We Learned
+
+- protected `POST` requests combine the Bearer token header with a JSON request body
+- after a successful creation request, the UI should move from "no character yet" to the server-created character state
+
+### Current Resume Point
+
+- next start from `Lesson 2.8 - Character screen polish and auth state`
