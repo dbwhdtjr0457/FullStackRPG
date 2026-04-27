@@ -538,3 +538,28 @@ Use it to record each meaningful learning session in a compact format.
 ### Current Resume Point
 
 - next start from `Lesson 2.3 - Character API polish basics`
+
+## 2026-04-27 - Session 021
+
+### Goal
+
+- update the project workflow so each learning step has a reusable test gate
+
+### What Changed
+
+- updated `AGENT.md` to require defining or updating a test before each lesson-sized implementation step is completed
+- updated `plan.md` with a `Lesson Test Gate` section and progress-tracking expectations for test commands
+- updated `docs/learning-status.md` so `Lesson 2.3` explicitly gates completion on `npm run test:character`
+
+### Step Type
+
+- workflow update
+
+### What We Learned
+
+- tests should become part of the learning loop instead of disposable verification artifacts
+- a lesson is more concrete when its completion test is known before implementation starts
+
+### Current Resume Point
+
+- next start from `Lesson 2.3 - Character API polish basics`; update the character API and make `npm run test:character` cover the new validation behavior

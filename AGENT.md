@@ -92,7 +92,7 @@ Use the simplest practical stack unless the repository already defines otherwise
 - API format: REST
 - Styling: any simple maintainable approach
 - Validation: Zod or simple schema validation
-- API testing: simple manual/local verification is acceptable initially
+- Testing: each learning step should have a small runnable verification command; API lessons should prefer integration tests that call the local server
 
 ---
 
@@ -121,17 +121,24 @@ For each meaningful step:
 1. say what we are about to build
 2. explain why it matters in the product
 3. explain the key concept in plain language
-4. give the user a small hands-on exercise to implement
-5. guide the user while they work
-6. verify the result locally together after the user implementation
-7. recap what was learned
-8. propose the next lesson-sized step
+4. define the test or verification command that will prove the step is done
+5. give the user a small hands-on exercise to implement
+6. guide the user while they work
+7. verify the result locally together after the user implementation
+8. mark the step complete only after the relevant test passes
+9. recap what was learned
+10. propose the next lesson-sized step
 
 Guidelines:
 
 - prefer one or two new concepts per step
 - keep lessons small enough to finish in one sitting
 - tie explanations to concrete files, endpoints, schemas, or state changes
+- create or update a reusable test for each lesson-sized implementation step
+- prefer tests the user can rerun with an npm script, such as `npm run test:character`
+- for API lessons, tests should cover the main success path and the most important failure path
+- test data should be unique and cleaned up when it touches the persistent database
+- a lesson is not complete just because the feature works manually; the agreed test must pass
 - explain tradeoffs when useful, but start from the simplest working approach
 - do not skip the concept explanation even when implementation is straightforward
 - do not implement the lesson code by default
@@ -175,7 +182,7 @@ Auto-commit only when all of the following are true:
 
 - the change is self-contained and reviewable
 - the current step meets its acceptance condition
-- available verification has been run for that step
+- the lesson's relevant test or verification command has been run and passed
 - the worktree changes belong to the same task and are not mixed with unrelated edits
 - tracker docs are updated if the learning state changed
 
@@ -204,13 +211,14 @@ When given a task, follow this order:
 3. Define the smallest lesson-sized implementation slice
 4. Explain what we are about to build and why
 5. Explain the relevant concept or backend idea in simple terms
-6. Propose the smallest user exercise
-7. Let the user implement first unless they explicitly ask Codex to code
-8. Review or verify the implementation locally as much as possible
-9. Update the tracker docs if the learning state changed
-10. Create an automatic git commit when the step meets the commit policy
-11. Summarize what changed and what was learned
-12. Suggest the next small task or practice
+6. Define or update the test that will gate completion of the lesson
+7. Propose the smallest user exercise
+8. Let the user implement first unless they explicitly ask Codex to code
+9. Review or verify the implementation locally by running the lesson test
+10. Update the tracker docs if the learning state changed
+11. Create an automatic git commit when the step meets the commit policy
+12. Summarize what changed, what was learned, and which test passed
+13. Suggest the next small task or practice
 
 Do not make large speculative changes all at once.
 If a feature is too large for one step, split it into multiple teaching-sized steps.
@@ -227,11 +235,13 @@ Before writing code for major features:
 - identify dependencies
 - define the learning objective for the step
 - define a minimal acceptance condition
+- define the test command or verification script that must pass for the step
 
 For each task:
 
 - keep scope narrow
 - include what will be built, what concept it teaches, and what the hands-on output is
+- include the expected test update or new test case
 - prefer exercises the user can complete directly
 - avoid combining unrelated changes
 - leave the repository in a working state
@@ -327,6 +337,7 @@ Keep these files up to date:
 Document:
 
 - how to run the project
+- how to run the relevant tests
 - env variables
 - current feature status
 - next milestone
@@ -344,6 +355,8 @@ A task is done only if:
 - the app still runs
 - the scope matches the task
 - the relevant concept has been explained in practical terms
+- the lesson has a reusable test or clearly documented verification command
+- the relevant test or verification command passes locally
 - the progress tracker docs are updated when the learning state changed
 - the change is reflected in docs if needed
 - a git commit is created automatically when the step satisfies the commit policy

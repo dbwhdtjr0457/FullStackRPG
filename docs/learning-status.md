@@ -3,7 +3,7 @@ lastUpdated: 2026-04-27
 currentMilestone: "Milestone 2 - Character"
 currentLesson: "Lesson 2.3 - Character API polish basics"
 sessionState: "lesson_2_2_complete"
-overallProgress: "character_api_verified"
+overallProgress: "lesson_test_gate_defined"
 ---
 
 # Learning Status
@@ -12,8 +12,8 @@ overallProgress: "character_api_verified"
 
 - Current milestone: `Milestone 2 - Character`
 - Current lesson: `Lesson 2.3 - Character API polish basics`
-- Current state: protected current-character endpoints have been added and verified; authenticated users can create and fetch their own character, unauthenticated requests are rejected, duplicate character creation returns `409`, and a local character API test script is available
-- Resume point: tighten the character API by validating `name` on creation and converting the JWT `sub` value to a number before using it in Prisma queries
+- Current state: protected current-character endpoints have been added and verified; authenticated users can create and fetch their own character, unauthenticated requests are rejected, duplicate character creation returns `409`, a local character API test script is available, and the workflow now requires a reusable test or verification command for each lesson-sized implementation step
+- Resume point: tighten the character API by validating `name` on creation and converting the JWT `sub` value to a number before using it in Prisma queries; update `npm run test:character` so the test gates that lesson too
 
 ## Completed Lessons
 
@@ -34,6 +34,7 @@ overallProgress: "character_api_verified"
 - On `2026-04-26`, `Lesson 2.1` was completed by user hands-on practice through adding and migrating the first `Character` model
 - On `2026-04-27`, `Lesson 2.2` was completed by user hands-on practice and Codex verification through adding protected `GET /me/character` and `POST /me/character` routes
 - On `2026-04-27`, a reusable `npm run test:character` script was added so the user can rerun the character API checks locally
+- On `2026-04-27`, the learning workflow was updated so every lesson-sized implementation step needs a reusable test or verification command that passes before the step is considered complete
 
 ## Concepts Already Covered
 
@@ -90,6 +91,7 @@ overallProgress: "character_api_verified"
 - `409 Conflict` is a reasonable first response when the authenticated user tries to create a second character
 - A small integration test script can verify a backend flow by making real HTTP requests against the local server
 - Test data should be unique and cleaned up so repeated local checks do not pollute the database
+- Tests are part of the learning contract, not a disposable afterthought; each step should define what passing looks like before coding starts
 
 ## Key Decisions
 
@@ -119,6 +121,7 @@ overallProgress: "character_api_verified"
 - Store character progression fields directly on `Character` for the first simple MVP slice
 - Use `/me/character` as the first current-user character resource endpoint
 - Use `npm run test:character` as the first reusable local test command for the character API
+- Treat the current lesson's test command as the gate for marking that lesson complete
 
 ## Next Lesson
 
@@ -126,7 +129,8 @@ overallProgress: "character_api_verified"
 - Why it matters: API routes should fail predictably when clients send incomplete input or when token payload values need conversion
 - Concept focus: request validation, converting trusted identity payloads into DB-ready values, and keeping error responses intentional
 - Practice goal: update `/me/character` routes so `res.locals.auth.sub` is converted with `Number(...)` and `POST /me/character` returns `400` when `name` is missing or blank
-- Done when: build passes, valid create/fetch still work, duplicate create still returns `409`, and missing character name returns `400`
+- Test gate: update and run `npm run test:character`
+- Done when: build passes, valid create/fetch still work, duplicate create still returns `409`, missing character name returns `400`, and `npm run test:character` passes
 
 ## Open Questions
 

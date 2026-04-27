@@ -26,9 +26,10 @@ For each milestone or sub-task:
 - say what we are building now
 - explain why it exists in the product
 - explain the core concept in plain language
+- define the test that will prove the step is complete
 - define a small hands-on exercise for the user
 - let the user implement first
-- verify the result locally after the user attempt
+- verify the result locally by running the test after the user attempt
 - recap what was learned and define the next step
 
 Rules:
@@ -36,9 +37,39 @@ Rules:
 - prefer lesson-sized steps over large milestone jumps
 - usually introduce only one or two new backend concepts per step
 - keep the repository runnable after each lesson
+- keep a runnable test or verification command for each lesson-sized implementation step
+- treat the relevant test passing as the gate for completing the lesson
+- prefer reusable tests over one-off manual checks, especially for API routes and game logic
+- for persistent API tests, use unique test data and clean it up after the run
 - connect theory directly to routes, schema, DB state, and files
 - update this plan when the learning sequence changes
 - do not let Codex pre-implement lesson code unless explicitly requested
+
+---
+
+## Lesson Test Gate
+
+Every lesson-sized implementation step should include a small test plan before the user begins coding.
+The test can start simple, but it should be runnable again later.
+
+Default expectations:
+
+- backend API lessons should add or update an integration test that calls the local server
+- schema and migration lessons should include Prisma validation, migration status, generation, or a focused DB check
+- pure helper/game-logic lessons should prefer unit-style tests for the function being introduced
+- frontend lessons should include a focused UI or browser verification when a real UI exists
+- each new test command should be listed in `package.json` when practical
+- each test should cover at least the main success path and one meaningful failure or edge path
+- tests that create database rows should use unique data and clean it up
+
+A learning step is complete only when:
+
+- the user-facing implementation is done
+- the matching test or verification command exists
+- the matching test or verification command passes locally
+- the passed command is recorded in `docs/learning-status.md` or `docs/learning-log.md`
+
+Manual `curl` checks are acceptable as temporary scaffolding, but they should be turned into a reusable script before the lesson is considered complete whenever that is practical.
 
 ---
 
@@ -58,6 +89,7 @@ Operating rule:
 - use `plan.md` to understand the larger roadmap
 - use `docs/learning-log.md` only for recent context or decision history
 - after each meaningful lesson or state change, update the status file and append a short log entry
+- record which test command gates the current lesson and which command passed for completed lessons
 - record whether the last step was explained only, user-implemented, jointly debugged, or Codex-demonstrated
 - create a git commit automatically when a verified, self-contained implementation step is complete
 
@@ -161,6 +193,7 @@ For each milestone, split the work into lesson-sized slices with:
 - lesson goal
 - concept focus
 - implementation practice
+- test or verification command
 - acceptance check
 
 ## Milestone 0 - Setup
