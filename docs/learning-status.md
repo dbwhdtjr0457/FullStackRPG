@@ -2,8 +2,8 @@
 lastUpdated: 2026-04-27
 currentMilestone: "Milestone 2 - Character"
 currentLesson: "Lesson 2.7 - Web character creation flow"
-sessionState: "lesson_2_6_complete"
-overallProgress: "web_current_character_ready"
+sessionState: "lesson_2_7_test_gate_ready"
+overallProgress: "web_character_creation_gate_ready"
 ---
 
 # Learning Status
@@ -12,8 +12,8 @@ overallProgress: "web_current_character_ready"
 
 - Current milestone: `Milestone 2 - Character`
 - Current lesson: `Lesson 2.7 - Web character creation flow`
-- Current state: `Lesson 2.6` is complete; the web app can call `GET /me/character` with the stored JWT and display loaded/missing character state
-- Resume point: define the next test gate for creating a character from the browser when `/me/character` returns `404`
+- Current state: `Lesson 2.7` has a pending test gate for creating a character from the browser
+- Resume point: add a `createCharacter(token, name)` API helper, then connect the missing-character UI state to it
 
 ## Completed Lessons
 
@@ -42,6 +42,7 @@ overallProgress: "web_current_character_ready"
 - On `2026-04-27`, `Lesson 2.5` was completed by Codex implementation after the user clarified that routine frontend UI should not be treated as the learning exercise
 - On `2026-04-27`, the pending `Lesson 2.6` test gate was added for calling the protected current-character API from the browser
 - On `2026-04-27`, `Lesson 2.6` was completed through user implementation of the current-character API helper and Codex implementation of the UI connection
+- On `2026-04-27`, the pending `Lesson 2.7` test gate was added for creating a character from the browser
 
 ## Concepts Already Covered
 
@@ -165,14 +166,15 @@ overallProgress: "web_current_character_ready"
 - `tests/lesson-tests/lesson-2-4-web-character-screen-setup.test.ts`
 - `tests/lesson-tests/lesson-2-5-web-auth-api-flow.test.ts`
 - `tests/lesson-tests/lesson-2-6-web-current-character-api-flow.test.ts`
+- `tests/lesson-tests/lesson-2-7-web-character-creation-flow.test.ts` pending
 
-## Next Lesson
+## Current Lesson
 
 - What we will build: the first browser flow for creating a character
 - Why it matters: a new logged-in user needs a way to turn the "no character yet" state into real saved RPG progress
 - Concept focus: protected `POST` requests, request body validation, and refreshing screen state after a mutation
 - Practice goal: add a `createCharacter(token, name)` API helper and connect it to the missing-character UI state
-- Test gate: add and run `npm run test:lesson -- lesson-2-7`
+- Test gate: `npm run test:lesson -- lesson-2-7`
 - Done when: the web app can build, the lesson test passes, and a newly created character appears on the character screen
 
 ## Open Questions

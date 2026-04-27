@@ -863,3 +863,29 @@ Use it to record each meaningful learning session in a compact format.
 ### Current Resume Point
 
 - next start from `Lesson 2.7 - Web character creation flow`
+
+## 2026-04-27 - Session 033
+
+### Goal
+
+- start `Lesson 2.7` by adding the protected web character creation test gate before implementation
+
+### What Changed
+
+- added `tests/lesson-tests/lesson-2-7-web-character-creation-flow.test.ts`
+- registered `lesson-2-7` in the lesson test runner
+- marked `lesson-2-7` as pending so `npm run test:lessons` continues to cover completed lessons only
+- defined the expected next web/API shape: `createCharacter(token, name)`, protected `POST /me/character`, JSON request body, non-OK response handling, and app state that stores the newly created character
+
+### Step Type
+
+- test-first lesson setup
+
+### What We Learned
+
+- character creation is a protected mutation: it changes persisted server state, so it needs both the JWT header and a JSON request body
+- after a successful mutation, the screen should update from "no character yet" to the created character without needing a page refresh
+
+### Current Resume Point
+
+- user should update `apps/web/src/api.ts` with `createCharacter(token, name)`; Codex can handle the UI connection after the API helper is ready

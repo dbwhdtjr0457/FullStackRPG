@@ -16,6 +16,7 @@ import lesson203 from "./lesson-2-3-character-api-validation.test";
 import lesson204 from "./lesson-2-4-web-character-screen-setup.test";
 import lesson205 from "./lesson-2-5-web-auth-api-flow.test";
 import lesson206 from "./lesson-2-6-web-current-character-api-flow.test";
+import lesson207 from "./lesson-2-7-web-character-creation-flow.test";
 
 export const lessonTests = [
     lesson001,
@@ -36,4 +37,5 @@ export const lessonTests = [
     lesson204,
     lesson205,
     lesson206,
+    lesson207,
 ];
