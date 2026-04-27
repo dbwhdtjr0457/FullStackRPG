@@ -3,7 +3,7 @@ lastUpdated: 2026-04-27
 currentMilestone: "Milestone 2 - Character"
 currentLesson: "Lesson 2.3 - Character API polish basics"
 sessionState: "lesson_2_2_complete"
-overallProgress: "lesson_test_gate_defined"
+overallProgress: "lesson_tests_backfilled"
 ---
 
 # Learning Status
@@ -12,7 +12,7 @@ overallProgress: "lesson_test_gate_defined"
 
 - Current milestone: `Milestone 2 - Character`
 - Current lesson: `Lesson 2.3 - Character API polish basics`
-- Current state: protected current-character endpoints have been added and verified; authenticated users can create and fetch their own character, unauthenticated requests are rejected, duplicate character creation returns `409`, a local character API test script is available, and the workflow now requires a reusable test or verification command for each lesson-sized implementation step
+- Current state: protected current-character endpoints have been added and verified; authenticated users can create and fetch their own character, unauthenticated requests are rejected, duplicate character creation returns `409`, and each completed lesson from `Lesson 0.1` through `Lesson 2.2` now has its own test file
 - Resume point: tighten the character API by validating `name` on creation and converting the JWT `sub` value to a number before using it in Prisma queries; update `npm run test:character` so the test gates that lesson too
 
 ## Completed Lessons
@@ -35,6 +35,7 @@ overallProgress: "lesson_test_gate_defined"
 - On `2026-04-27`, `Lesson 2.2` was completed by user hands-on practice and Codex verification through adding protected `GET /me/character` and `POST /me/character` routes
 - On `2026-04-27`, a reusable `npm run test:character` script was added so the user can rerun the character API checks locally
 - On `2026-04-27`, the learning workflow was updated so every lesson-sized implementation step needs a reusable test or verification command that passes before the step is considered complete
+- On `2026-04-27`, test files were backfilled for `Lesson 0.1` through `Lesson 2.2`, with `npm run test:lessons` running the full set
 
 ## Concepts Already Covered
 
@@ -92,6 +93,7 @@ overallProgress: "lesson_test_gate_defined"
 - A small integration test script can verify a backend flow by making real HTTP requests against the local server
 - Test data should be unique and cleaned up so repeated local checks do not pollute the database
 - Tests are part of the learning contract, not a disposable afterthought; each step should define what passing looks like before coding starts
+- A test suite can keep one file per lesson while sharing small helper functions for common HTTP, DB cleanup, and assertion behavior
 
 ## Key Decisions
 
@@ -122,6 +124,25 @@ overallProgress: "lesson_test_gate_defined"
 - Use `/me/character` as the first current-user character resource endpoint
 - Use `npm run test:character` as the first reusable local test command for the character API
 - Treat the current lesson's test command as the gate for marking that lesson complete
+- Use `npm run test:lessons` to run all completed-lesson tests
+- Use `npm run test:lesson -- lesson-x-y` to run one completed-lesson test
+
+## Test Files
+
+- `lesson-0-1-project-structure.test.ts`
+- `lesson-0-2-server-baseline.test.ts`
+- `lesson-0-3-express-server.test.ts`
+- `lesson-0-4-health-endpoint.test.ts`
+- `lesson-0-5-prisma-setup.test.ts`
+- `lesson-0-6-user-model.test.ts`
+- `lesson-0-7-user-migration.test.ts`
+- `lesson-1-1-signup-validation.test.ts`
+- `lesson-1-2-signup-persistence.test.ts`
+- `lesson-1-3-login-verification.test.ts`
+- `lesson-1-4-jwt-issuance.test.ts`
+- `lesson-1-5-auth-middleware.test.ts`
+- `lesson-2-1-character-model.test.ts`
+- `lesson-2-2-current-character-api.test.ts`
 
 ## Next Lesson
 
@@ -129,7 +150,7 @@ overallProgress: "lesson_test_gate_defined"
 - Why it matters: API routes should fail predictably when clients send incomplete input or when token payload values need conversion
 - Concept focus: request validation, converting trusted identity payloads into DB-ready values, and keeping error responses intentional
 - Practice goal: update `/me/character` routes so `res.locals.auth.sub` is converted with `Number(...)` and `POST /me/character` returns `400` when `name` is missing or blank
-- Test gate: update and run `npm run test:character`
+- Test gate: update and run `npm run test:character`; optionally run `npm run test:lessons` before committing
 - Done when: build passes, valid create/fetch still work, duplicate create still returns `409`, missing character name returns `400`, and `npm run test:character` passes
 
 ## Open Questions

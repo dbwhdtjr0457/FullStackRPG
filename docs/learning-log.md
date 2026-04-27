@@ -563,3 +563,33 @@ Use it to record each meaningful learning session in a compact format.
 ### Current Resume Point
 
 - next start from `Lesson 2.3 - Character API polish basics`; update the character API and make `npm run test:character` cover the new validation behavior
+
+## 2026-04-27 - Session 022
+
+### Goal
+
+- backfill one test file for each completed lesson so previous steps match the new test-gate workflow
+
+### What Changed
+
+- replaced the one-off `apps/server/scripts/test-character-api.ts` with a lesson-based test suite under `apps/server/scripts/lesson-tests`
+- added one `.test.ts` file for each completed lesson from `Lesson 0.1` through `Lesson 2.2`
+- added shared helpers for lesson assertions, HTTP requests, test server startup, auth flows, and database cleanup
+- added `npm run test:lessons`, `npm run test:lesson -- lesson-x-y`, and kept `npm run test:character` as a convenience alias for `Lesson 2.2`
+- updated `plan.md` and `docs/learning-status.md` with the new commands and test inventory
+- verified the full suite with `npm run test:lessons`
+- verified the character alias with `npm run test:character`
+
+### Step Type
+
+- Codex-demonstrated test infrastructure
+
+### What We Learned
+
+- tests can be lesson-shaped without duplicating all setup code
+- integration tests can start the local server automatically when one is not already running
+- persistent API tests should keep cleaning up their test users and characters
+
+### Current Resume Point
+
+- next start from `Lesson 2.3 - Character API polish basics`; update `lesson-2-2-current-character-api.test.ts` or add a `Lesson 2.3` test file when adding character API validation
