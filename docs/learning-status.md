@@ -1,9 +1,9 @@
 ---
 lastUpdated: 2026-04-27
 currentMilestone: "Milestone 2 - Character"
-currentLesson: "Lesson 2.6 - Web current character API flow"
-sessionState: "lesson_2_6_test_gate_ready"
-overallProgress: "web_current_character_gate_ready"
+currentLesson: "Lesson 2.7 - Web character creation flow"
+sessionState: "lesson_2_6_complete"
+overallProgress: "web_current_character_ready"
 ---
 
 # Learning Status
@@ -11,9 +11,9 @@ overallProgress: "web_current_character_gate_ready"
 ## Current Snapshot
 
 - Current milestone: `Milestone 2 - Character`
-- Current lesson: `Lesson 2.6 - Web current character API flow`
-- Current state: `Lesson 2.6` has a pending test gate for loading the current user's character from the browser
-- Resume point: add a `getCurrentCharacter(token)` API helper and connect it to the existing token state in `apps/web/src/App.tsx`
+- Current lesson: `Lesson 2.7 - Web character creation flow`
+- Current state: `Lesson 2.6` is complete; the web app can call `GET /me/character` with the stored JWT and display loaded/missing character state
+- Resume point: define the next test gate for creating a character from the browser when `/me/character` returns `404`
 
 ## Completed Lessons
 
@@ -41,6 +41,7 @@ overallProgress: "web_current_character_gate_ready"
 - On `2026-04-27`, the pending `Lesson 2.5` test gate was added for the first web auth API flow
 - On `2026-04-27`, `Lesson 2.5` was completed by Codex implementation after the user clarified that routine frontend UI should not be treated as the learning exercise
 - On `2026-04-27`, the pending `Lesson 2.6` test gate was added for calling the protected current-character API from the browser
+- On `2026-04-27`, `Lesson 2.6` was completed through user implementation of the current-character API helper and Codex implementation of the UI connection
 
 ## Concepts Already Covered
 
@@ -106,6 +107,8 @@ overallProgress: "web_current_character_gate_ready"
 - Vite exposes browser-safe environment variables through `import.meta.env` when their names start with `VITE_`
 - Browser-to-backend requests need either same-origin proxying or CORS headers when the frontend and API run on different local ports
 - The first web auth flow can keep the JWT in browser state or local storage so later protected API calls can use it
+- A frontend protected request sends the JWT with `Authorization: Bearer <token>`
+- `404` from the current-character endpoint can be treated as a normal "no character yet" UI state
 
 ## Key Decisions
 
@@ -161,16 +164,16 @@ overallProgress: "web_current_character_gate_ready"
 - `tests/lesson-tests/lesson-2-3-character-api-validation.test.ts`
 - `tests/lesson-tests/lesson-2-4-web-character-screen-setup.test.ts`
 - `tests/lesson-tests/lesson-2-5-web-auth-api-flow.test.ts`
-- `tests/lesson-tests/lesson-2-6-web-current-character-api-flow.test.ts` pending
+- `tests/lesson-tests/lesson-2-6-web-current-character-api-flow.test.ts`
 
-## Current Lesson
+## Next Lesson
 
-- What we will build: the first web call to the protected current-character API
-- Why it matters: the character screen now has a token, so it can start loading the logged-in user's RPG data
-- Concept focus: `Authorization: Bearer ...`, protected browser requests, and handling `404` as "no character yet"
-- Practice goal: add an API helper for `GET /me/character` and begin showing either the loaded character or a create-character state
-- Test gate: `npm run test:lesson -- lesson-2-6`
-- Done when: the web app can build, the lesson test passes, and the character screen can use the stored token for a protected request
+- What we will build: the first browser flow for creating a character
+- Why it matters: a new logged-in user needs a way to turn the "no character yet" state into real saved RPG progress
+- Concept focus: protected `POST` requests, request body validation, and refreshing screen state after a mutation
+- Practice goal: add a `createCharacter(token, name)` API helper and connect it to the missing-character UI state
+- Test gate: add and run `npm run test:lesson -- lesson-2-7`
+- Done when: the web app can build, the lesson test passes, and a newly created character appears on the character screen
 
 ## Open Questions
 

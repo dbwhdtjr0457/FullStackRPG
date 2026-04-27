@@ -68,6 +68,47 @@
   background: rgba(37, 99, 79, 0.08);
 }
 
+.character-card {
+  display: grid;
+  gap: 14px;
+  margin-top: 8px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.character-state {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+}
+
+.stat-grid div {
+  padding: 10px;
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.stat-grid dt {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.stat-grid dd {
+  margin: 2px 0 0;
+  color: var(--text-strong);
+  font-size: 18px;
+  font-weight: 800;
+}
+
 .auth-form {
   display: flex;
   flex-direction: column;

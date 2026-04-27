@@ -20,6 +20,21 @@ export type LoginResponse = {
     user: AuthUser;
 };
 
+export type Character = {
+    id: number;
+    name: string;
+    level: number;
+    exp: number;
+    hp: number;
+    maxHp: number;
+    attack: number;
+    defense: number;
+    gold: number;
+    createdAt: string;
+    updatedAt: string;
+    userId: number;
+}
+
 function getErrorMessage(body: unknown) {
     if (body && typeof body === "object" && "message" in body) {
         const message = body.message;
@@ -56,4 +71,25 @@ export async function signup(email: string, password: string) {
 
 export async function login(email: string, password: string) {
     return postAuth<LoginResponse>("/auth/login", { email, password });
+}
+
+export async function getCurrentCharacter(token: string) {
+    const response = await fetch(`${API_BASE_URL}/me/character`, {
+        method: "GET",
+        headers: {
+            Authorization: `Bearer ${token}`,
+        }
+    })
+
+    const body = await response.json().catch(() => null) as unknown;
+
+    if (response.status === 404) {
+        return null;
+    }
+
+    if (!response.ok) {
+        throw new Error(getErrorMessage(body));
+    }
+
+    return body as Character;
 }

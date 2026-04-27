@@ -836,3 +836,30 @@ Use it to record each meaningful learning session in a compact format.
 ### Current Resume Point
 
 - user should update `apps/web/src/api.ts` and `apps/web/src/App.tsx`, then run `npm run test:lesson -- lesson-2-6`
+
+## 2026-04-27 - Session 032
+
+### Goal
+
+- complete `Lesson 2.6` by verifying the user's current-character API helper and connecting the UI state
+
+### What Changed
+
+- verified the user's `Character` response type and `getCurrentCharacter(token)` helper in `apps/web/src/api.ts`
+- connected `apps/web/src/App.tsx` to call `getCurrentCharacter(token)` when auth state changes
+- added UI states for loading, loaded character data, and the normal `404` "no character yet" case
+- marked `lesson-2-6` as no longer pending
+- verified the step with `npm run test:lesson -- lesson-2-6` and `apps/web npm run build`
+
+### Step Type
+
+- user-implemented API helper, Codex-implemented frontend UI connection
+
+### What We Learned
+
+- the browser uses the same `Authorization: Bearer <token>` contract as the backend tests
+- a missing current character is not a broken auth state; it is the next product state the UI should guide the player through
+
+### Current Resume Point
+
+- next start from `Lesson 2.7 - Web character creation flow`

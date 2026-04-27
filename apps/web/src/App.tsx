@@ -1,5 +1,5 @@
-import { useState, type FormEvent } from 'react'
-import { login, signup } from './api'
+import { useEffect, useState, type FormEvent } from 'react'
+import { getCurrentCharacter, login, signup, type Character } from './api'
 import './App.css'
 
 const TOKEN_STORAGE_KEY = 'fullstack-rpg-token'
@@ -8,10 +8,60 @@ function App() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [token, setToken] = useState(() => localStorage.getItem(TOKEN_STORAGE_KEY) ?? '')
+  const [character, setCharacter] = useState<Character | null>(null)
+  const [characterStatus, setCharacterStatus] = useState('로그인하면 캐릭터 정보를 불러옵니다.')
   const [status, setStatus] = useState('계정을 준비하세요.')
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const [isCharacterLoading, setIsCharacterLoading] = useState(false)
 
   const hasToken = token.length > 0
+
+  useEffect(() => {
+    let ignore = false
+
+    async function loadCharacter() {
+      if (!token) {
+        setCharacter(null)
+        setCharacterStatus('로그인하면 캐릭터 정보를 불러옵니다.')
+        return
+      }
+
+      setIsCharacterLoading(true)
+      setCharacterStatus('캐릭터 정보를 불러오는 중...')
+
+      try {
+        const nextCharacter = await getCurrentCharacter(token)
+
+        if (ignore) {
+          return
+        }
+
+        setCharacter(nextCharacter)
+        setCharacterStatus(
+          nextCharacter
+            ? `${nextCharacter.name} 캐릭터를 불러왔어요.`
+            : '아직 캐릭터가 없습니다. 다음 단계에서 생성 흐름을 연결합니다.',
+        )
+      } catch (error) {
+        if (ignore) {
+          return
+        }
+
+        setCharacter(null)
+        setCharacterStatus(error instanceof Error ? error.message : '캐릭터 정보를 불러오지 못했습니다.')
+      } finally {
+        if (!ignore) {
+          setIsCharacterLoading(false)
+        }
+      }
+    }
+
+    void loadCharacter()
+
+    return () => {
+      ignore = true
+    }
+  }, [token])
 
   async function handleAuth(mode: 'signup' | 'login') {
     const trimmedEmail = email.trim()
@@ -50,6 +100,7 @@ function App() {
   function handleLogout() {
     localStorage.removeItem(TOKEN_STORAGE_KEY)
     setToken('')
+    setCharacter(null)
     setStatus('로그아웃 완료')
   }
 
@@ -62,6 +113,33 @@ function App() {
           <p className="summary-text">캐릭터 화면 준비 중</p>
           <div className={hasToken ? 'token-badge token-badge-ready' : 'token-badge'}>
             {hasToken ? '토큰 준비됨' : '토큰 없음'}
+          </div>
+          <div className="character-card">
+            <p className="character-state">
+              {isCharacterLoading ? '캐릭터 확인 중...' : characterStatus}
+            </p>
+            {character && (
+              <dl className="stat-grid">
+                <div>
+                  <dt>이름</dt>
+                  <dd>{character.name}</dd>
+                </div>
+                <div>
+                  <dt>레벨</dt>
+                  <dd>{character.level}</dd>
+                </div>
+                <div>
+                  <dt>HP</dt>
+                  <dd>
+                    {character.hp}/{character.maxHp}
+                  </dd>
+                </div>
+                <div>
+                  <dt>골드</dt>
+                  <dd>{character.gold}</dd>
+                </div>
+              </dl>
+            )}
           </div>
         </div>
 
