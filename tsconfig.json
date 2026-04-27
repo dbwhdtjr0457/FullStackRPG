@@ -1,0 +1,20 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "ignoreDeprecations": "6.0",
+    "types": ["node"],
+    "typeRoots": ["./node_modules/@types", "./apps/server/node_modules/@types"],
+    "baseUrl": ".",
+    "paths": {
+      "@prisma/adapter-pg": ["apps/server/node_modules/@prisma/adapter-pg"],
+      "dotenv": ["apps/server/node_modules/dotenv"]
+    }
+  },
+  "include": ["tests/**/*.ts"]
+}

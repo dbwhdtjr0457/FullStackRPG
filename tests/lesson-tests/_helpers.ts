@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { spawn, spawnSync, type ChildProcessWithoutNullStreams } from "node:child_process";
+import { spawn, spawnSync, type ChildProcess } from "node:child_process";
 import { existsSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { config as loadEnv } from "dotenv";
@@ -222,17 +222,17 @@ async function ensureServerRunning(): Promise<StartedServer> {
     };
 }
 
-function collectServerOutput(server: ChildProcessWithoutNullStreams, output: string[]) {
-    server.stdout.on("data", (chunk) => {
+function collectServerOutput(server: ChildProcess, output: string[]) {
+    server.stdout?.on("data", (chunk) => {
         output.push(chunk.toString());
     });
 
-    server.stderr.on("data", (chunk) => {
+    server.stderr?.on("data", (chunk) => {
         output.push(chunk.toString());
     });
 }
 
-async function waitForServer(server: ChildProcessWithoutNullStreams, output: string[]) {
+async function waitForServer(server: ChildProcess, output: string[]) {
     const startedAt = Date.now();
     const timeoutMs = 10_000;
 
