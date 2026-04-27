@@ -2,8 +2,8 @@
 lastUpdated: 2026-04-27
 currentMilestone: "Milestone 2 - Character"
 currentLesson: "Lesson 2.6 - Web current character API flow"
-sessionState: "lesson_2_5_complete"
-overallProgress: "web_auth_flow_ready"
+sessionState: "lesson_2_6_test_gate_ready"
+overallProgress: "web_current_character_gate_ready"
 ---
 
 # Learning Status
@@ -12,8 +12,8 @@ overallProgress: "web_auth_flow_ready"
 
 - Current milestone: `Milestone 2 - Character`
 - Current lesson: `Lesson 2.6 - Web current character API flow`
-- Current state: `Lesson 2.5` is complete; the web app has a small auth API helper, a signup/login panel, token storage, and server CORS support for browser API requests
-- Resume point: define the next frontend-to-backend test gate for using the stored token against `/me/character`
+- Current state: `Lesson 2.6` has a pending test gate for loading the current user's character from the browser
+- Resume point: add a `getCurrentCharacter(token)` API helper and connect it to the existing token state in `apps/web/src/App.tsx`
 
 ## Completed Lessons
 
@@ -40,6 +40,7 @@ overallProgress: "web_auth_flow_ready"
 - On `2026-04-27`, `Lesson 2.4` was completed by user hands-on practice through creating a React + Vite web baseline and passing `npm run test:lesson -- lesson-2-4`
 - On `2026-04-27`, the pending `Lesson 2.5` test gate was added for the first web auth API flow
 - On `2026-04-27`, `Lesson 2.5` was completed by Codex implementation after the user clarified that routine frontend UI should not be treated as the learning exercise
+- On `2026-04-27`, the pending `Lesson 2.6` test gate was added for calling the protected current-character API from the browser
 
 ## Concepts Already Covered
 
@@ -160,14 +161,15 @@ overallProgress: "web_auth_flow_ready"
 - `tests/lesson-tests/lesson-2-3-character-api-validation.test.ts`
 - `tests/lesson-tests/lesson-2-4-web-character-screen-setup.test.ts`
 - `tests/lesson-tests/lesson-2-5-web-auth-api-flow.test.ts`
+- `tests/lesson-tests/lesson-2-6-web-current-character-api-flow.test.ts` pending
 
-## Next Lesson
+## Current Lesson
 
 - What we will build: the first web call to the protected current-character API
 - Why it matters: the character screen now has a token, so it can start loading the logged-in user's RPG data
 - Concept focus: `Authorization: Bearer ...`, protected browser requests, and handling `404` as "no character yet"
 - Practice goal: add an API helper for `GET /me/character` and begin showing either the loaded character or a create-character state
-- Test gate: add and run `npm run test:lesson -- lesson-2-6`
+- Test gate: `npm run test:lesson -- lesson-2-6`
 - Done when: the web app can build, the lesson test passes, and the character screen can use the stored token for a protected request
 
 ## Open Questions

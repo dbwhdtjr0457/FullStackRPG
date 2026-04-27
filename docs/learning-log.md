@@ -810,3 +810,29 @@ Use it to record each meaningful learning session in a compact format.
 ### Current Resume Point
 
 - next start from `Lesson 2.6 - Web current character API flow`
+
+## 2026-04-27 - Session 031
+
+### Goal
+
+- start `Lesson 2.6` by adding the protected current-character web API test gate before implementation
+
+### What Changed
+
+- added `tests/lesson-tests/lesson-2-6-web-current-character-api-flow.test.ts`
+- registered `lesson-2-6` in the lesson test runner
+- marked `lesson-2-6` as pending so `npm run test:lessons` continues to cover completed lessons only
+- defined the expected next web/API shape: a `Character` response type, `getCurrentCharacter(token)`, `Authorization: Bearer ...`, `404` as a missing-character state, and app state that stores the loaded character
+
+### Step Type
+
+- test-first lesson setup
+
+### What We Learned
+
+- protected browser requests use the same `Authorization: Bearer <token>` contract that backend integration tests used earlier
+- `404` from `/me/character` should become a normal UI state because a logged-in user may not have created a character yet
+
+### Current Resume Point
+
+- user should update `apps/web/src/api.ts` and `apps/web/src/App.tsx`, then run `npm run test:lesson -- lesson-2-6`
