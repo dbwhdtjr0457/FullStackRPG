@@ -75,7 +75,6 @@ Current commands:
 
 - `npm run test:lessons`: run every lesson test that has been defined so far
 - `npm run test:lesson -- lesson-1-5`: run one lesson test by id
-- `npm run test:character`: convenience alias for the current character API lesson test
 
 ---
 

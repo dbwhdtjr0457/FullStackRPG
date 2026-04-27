@@ -135,7 +135,7 @@ Guidelines:
 - keep lessons small enough to finish in one sitting
 - tie explanations to concrete files, endpoints, schemas, or state changes
 - create or update a reusable test for each lesson-sized implementation step
-- prefer tests the user can rerun with an npm script, such as `npm run test:character`
+- prefer tests the user can rerun with an npm script, such as `npm run test:lesson -- lesson-1-5`
 - for API lessons, tests should cover the main success path and the most important failure path
 - test data should be unique and cleaned up when it touches the persistent database
 - a lesson is not complete just because the feature works manually; the agreed test must pass

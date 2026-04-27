@@ -13,7 +13,7 @@ overallProgress: "lesson_tests_backfilled"
 - Current milestone: `Milestone 2 - Character`
 - Current lesson: `Lesson 2.3 - Character API polish basics`
 - Current state: protected current-character endpoints have been added and verified; authenticated users can create and fetch their own character, unauthenticated requests are rejected, duplicate character creation returns `409`, and each completed lesson from `Lesson 0.1` through `Lesson 2.2` now has its own test file
-- Resume point: tighten the character API by validating `name` on creation and converting the JWT `sub` value to a number before using it in Prisma queries; update `npm run test:character` so the test gates that lesson too
+- Resume point: tighten the character API by validating `name` on creation and converting the JWT `sub` value to a number before using it in Prisma queries; add or update a lesson-specific test and run it with `npm run test:lesson -- lesson-2-3`
 
 ## Completed Lessons
 
@@ -33,7 +33,7 @@ overallProgress: "lesson_tests_backfilled"
 - On `2026-04-26`, `Lesson 1.5` was completed by user hands-on practice and jointly verified through adding JWT auth middleware and a protected `/me` route
 - On `2026-04-26`, `Lesson 2.1` was completed by user hands-on practice through adding and migrating the first `Character` model
 - On `2026-04-27`, `Lesson 2.2` was completed by user hands-on practice and Codex verification through adding protected `GET /me/character` and `POST /me/character` routes
-- On `2026-04-27`, a reusable `npm run test:character` script was added so the user can rerun the character API checks locally
+- On `2026-04-27`, the current-character API checks were moved into the lesson test suite
 - On `2026-04-27`, the learning workflow was updated so every lesson-sized implementation step needs a reusable test or verification command that passes before the step is considered complete
 - On `2026-04-27`, test files were backfilled for `Lesson 0.1` through `Lesson 2.2`, with `npm run test:lessons` running the full set
 
@@ -122,7 +122,6 @@ overallProgress: "lesson_tests_backfilled"
 - Model the first RPG character as a one-to-one optional `User.character` relation
 - Store character progression fields directly on `Character` for the first simple MVP slice
 - Use `/me/character` as the first current-user character resource endpoint
-- Use `npm run test:character` as the first reusable local test command for the character API
 - Treat the current lesson's test command as the gate for marking that lesson complete
 - Use `npm run test:lessons` to run all completed-lesson tests
 - Use `npm run test:lesson -- lesson-x-y` to run one completed-lesson test
@@ -150,8 +149,8 @@ overallProgress: "lesson_tests_backfilled"
 - Why it matters: API routes should fail predictably when clients send incomplete input or when token payload values need conversion
 - Concept focus: request validation, converting trusted identity payloads into DB-ready values, and keeping error responses intentional
 - Practice goal: update `/me/character` routes so `res.locals.auth.sub` is converted with `Number(...)` and `POST /me/character` returns `400` when `name` is missing or blank
-- Test gate: update and run `npm run test:character`; optionally run `npm run test:lessons` before committing
-- Done when: build passes, valid create/fetch still work, duplicate create still returns `409`, missing character name returns `400`, and `npm run test:character` passes
+- Test gate: add or update a `Lesson 2.3` test and run `npm run test:lesson -- lesson-2-3`; optionally run `npm run test:lessons` before committing
+- Done when: build passes, valid create/fetch still work, duplicate create still returns `409`, missing character name returns `400`, and the `Lesson 2.3` test passes
 
 ## Open Questions
 

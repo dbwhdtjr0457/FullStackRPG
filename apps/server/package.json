@@ -8,8 +8,7 @@
     "start": "tsx src/index.ts",
     "build": "tsc -p tsconfig.json",
     "test:lessons": "tsx scripts/lesson-tests/run-all.ts",
-    "test:lesson": "tsx scripts/lesson-tests/run-one.ts",
-    "test:character": "tsx scripts/lesson-tests/run-one.ts lesson-2-2"
+    "test:lesson": "tsx scripts/lesson-tests/run-one.ts"
   },
   "keywords": [],
   "author": "",

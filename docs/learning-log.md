@@ -521,7 +521,7 @@ Use it to record each meaningful learning session in a compact format.
 ### What Changed
 
 - added `apps/server/scripts/test-character-api.ts`
-- added `npm run test:character` to `apps/server/package.json`
+- added a temporary character API test command to `apps/server/package.json`
 - the script checks health, auth rejection, signup, login, character creation, character lookup, duplicate character rejection, and test data cleanup
 - updated `docs/learning-status.md`
 
@@ -549,7 +549,7 @@ Use it to record each meaningful learning session in a compact format.
 
 - updated `AGENT.md` to require defining or updating a test before each lesson-sized implementation step is completed
 - updated `plan.md` with a `Lesson Test Gate` section and progress-tracking expectations for test commands
-- updated `docs/learning-status.md` so `Lesson 2.3` explicitly gates completion on `npm run test:character`
+- updated `docs/learning-status.md` so `Lesson 2.3` explicitly gates completion on the character API test command
 
 ### Step Type
 
@@ -562,7 +562,7 @@ Use it to record each meaningful learning session in a compact format.
 
 ### Current Resume Point
 
-- next start from `Lesson 2.3 - Character API polish basics`; update the character API and make `npm run test:character` cover the new validation behavior
+- next start from `Lesson 2.3 - Character API polish basics`; update the character API and make the lesson test cover the new validation behavior
 
 ## 2026-04-27 - Session 022
 
@@ -575,10 +575,10 @@ Use it to record each meaningful learning session in a compact format.
 - replaced the one-off `apps/server/scripts/test-character-api.ts` with a lesson-based test suite under `apps/server/scripts/lesson-tests`
 - added one `.test.ts` file for each completed lesson from `Lesson 0.1` through `Lesson 2.2`
 - added shared helpers for lesson assertions, HTTP requests, test server startup, auth flows, and database cleanup
-- added `npm run test:lessons`, `npm run test:lesson -- lesson-x-y`, and kept `npm run test:character` as a convenience alias for `Lesson 2.2`
+- added `npm run test:lessons` and `npm run test:lesson -- lesson-x-y`
 - updated `plan.md` and `docs/learning-status.md` with the new commands and test inventory
 - verified the full suite with `npm run test:lessons`
-- verified the character alias with `npm run test:character`
+- verified the current character API lesson with `npm run test:lesson -- lesson-2-2`
 
 ### Step Type
 
@@ -593,3 +593,27 @@ Use it to record each meaningful learning session in a compact format.
 ### Current Resume Point
 
 - next start from `Lesson 2.3 - Character API polish basics`; update `lesson-2-2-current-character-api.test.ts` or add a `Lesson 2.3` test file when adding character API validation
+
+## 2026-04-27 - Session 023
+
+### Goal
+
+- remove the character-specific test alias so tests are run consistently by lesson id
+
+### What Changed
+
+- removed the character-specific test alias from `apps/server/package.json`
+- updated current workflow docs to use `npm run test:lesson -- lesson-x-y` for single-lesson tests
+- updated the `Lesson 2.3` resume point to call for a lesson-specific test instead of a character-specific shortcut
+
+### Step Type
+
+- workflow cleanup
+
+### What We Learned
+
+- even convenient aliases can make one feature look special when the project is trying to teach a consistent lesson-based testing habit
+
+### Current Resume Point
+
+- next start from `Lesson 2.3 - Character API polish basics`; add or update a `Lesson 2.3` test and run it with `npm run test:lesson -- lesson-2-3`
